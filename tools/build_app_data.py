@@ -13,10 +13,12 @@ src, out = sys.argv[1], pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 d = json.load(open(src, encoding="utf-8"))
 
-# Which side of the bridge each content type lives on.
+# Which side of the bridge each content type lives on, by how people take part:
+# Research is "listen and learn" (papers, journals, posters, keynotes); Community is "meet and make"
+# (workshops, panels, meet-ups, demos, mentoring, events), where people gather around a topic.
 COMMUNITY_TYPES = {"meet-ups", "interactive demos", "student mentoring program", "global plaza",
                    "global science program", "event", "competitions", "special interest groups",
-                   "sigs", "social", "socials"}
+                   "sigs", "social", "socials", "workshop", "workshops", "panel", "panels"}
 EXCLUDE_TYPES = {"break"}
 
 ctypes = {}

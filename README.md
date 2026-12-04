@@ -55,6 +55,8 @@ CHI Kit's code is under the MIT License (see `LICENSE`). Two parts keep their ow
 
 The text reader is [Tesseract.js](https://github.com/naptha/tesseract.js) 7.0.0 with its English data, included under `vendor/tesseract` (Apache License 2.0). It is loaded only when someone taps "Read text", and runs on the phone.
 
+The Pittsburgh photo (`assets/pittsburgh.jpg`, the Roberto Clemente Bridge) is by Richard Freeman, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pittsburgh,PA_(4289091713).jpg), under CC BY 2.0. The credit is shown under the photo.
+
 Programme data © ACM CHI, licensed under CC BY-NC-SA 4.0. The credit line is shown on the start screen and in the menu. The files under `data/` are derived from that data and carry the same licence.
 
 CHI Kit collects nothing. Your notes and their photos stay in the browser's IndexedDB. Your plan, your conversations (the current one and up to eight past ones), your contact card and the people you met are kept in the browser's localStorage, on your device only. "Clear conversation history" in the menu removes them.

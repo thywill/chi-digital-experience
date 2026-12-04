@@ -94,8 +94,8 @@ h1[tabindex="-1"]:focus { outline: none; }
 #home .welcome .sub { max-width: 520px; margin: 17px 0 0; text-align: left; color: var(--text-2); font-size: 15px; line-height: 1.55; }
 .hm-h { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 12px; font-weight: 500; color: var(--text-2); }
 .hm-h svg { color: var(--text-2); }
-.recents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-.recents button { min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--surface-line); background: var(--card); color: var(--text-2); font-size: 12px; text-align: left;
+.recents { display: flex; flex-wrap: wrap; gap: 7px; }
+.recents button { max-width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--surface-line); background: var(--card); color: var(--text-2); font-size: 12px; text-align: left;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s, color .15s; }
 .cards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 12px; }
 .card { display: flex; min-width: 0; height: 92px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 13px; border: 1px solid var(--surface-line);
@@ -103,13 +103,13 @@ h1[tabindex="-1"]:focus { outline: none; }
 .card span { white-space: nowrap; }
 .card svg { color: var(--text-3); }
 .card .fill { opacity: 0; }
+.recents .past { color: var(--text); }
 @media (hover: hover) { .recents button:hover, .card:hover { border-color: var(--surface-line-hover); background: var(--surface-hover); color: var(--text); } }
 .hm .credit { max-width: 640px; margin: 18px 0 0; text-align: left; font-size: 9px; line-height: 1.5; }
 @media (max-width: 700px) {
   .welcome.hm { padding-top: 24px; }
   .hm-top { min-height: max(390px, 48vh); padding: 38px 0 48px; }
   #home .welcome h1 { font-size: 38px; }
-  .recents { grid-template-columns: 1fr 1fr; }
   .cards { display: flex; margin-right: -18px; overflow-x: auto; scrollbar-width: none; }
   .cards::-webkit-scrollbar { display: none; }
   .card { width: 126px; flex: none; }
@@ -166,6 +166,10 @@ h1[tabindex="-1"]:focus { outline: none; }
 .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--on-accent); }
 .chip[aria-pressed="true"] .c { color: rgba(12, 12, 12, .7); }
 
+.city-photo { margin: 16px 0 0; }
+.city-photo img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 638; object-fit: cover; border-radius: 12px; background: var(--hairline); }
+.city-photo figcaption { margin-top: 6px; font-size: 12px; color: var(--text-2); }
+.city-photo figcaption a { color: inherit; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 0; border-top: 1px solid var(--hairline); }
 .facts div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hairline); }
 .facts dt { font-size: 12px; color: var(--text-2); }
@@ -363,6 +367,9 @@ b.warn { color: var(--warn); }
 .err { margin: 8px 0 0; font-size: 13px; color: var(--warn); }
 .notelist { margin-top: 14px; }
 .msg.bot:not(:last-child) .go-home { display: none; }
+.recall-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--surface-line); background: var(--card); font-size: 14px; color: var(--text-2); }
+.msg.recalled { animation: recalled 1.8s ease-out; }
+@keyframes recalled { 0%, 30% { background: var(--surface-hover); } 100% { background: transparent; } }
 .follow .go-home svg { color: var(--text-3); }
 .feed { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .post { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--surface-line); background: var(--card); color: var(--text); text-decoration: none; }
@@ -389,12 +396,28 @@ b.warn { color: var(--warn); }
 .note-row span span { color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .note-row small { color: var(--text-3); font-size: 12px; }
 
+/* loading screen: the I of the CHI mark stretches into a progress bar */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--page); color: var(--text); transition: opacity .35s ease;
+  animation: splash-giveup .3s 12s forwards; }   /* never stuck: gone after 12 s even if the script fails */
+.splash svg { width: min(62vw, 340px); height: auto; overflow: visible; }
+.splash-g { transform: translateX(var(--shift, 200px)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.splash-bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(var(--grow, 1)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.splash.done { opacity: 0; pointer-events: none; }
+@keyframes splash-giveup { to { opacity: 0; visibility: hidden; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 </style>
 </head>
 <body>
+<div class="splash" id="splash" role="progressbar" aria-label="Loading CHI Kit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <svg viewBox="0 0 620.2 162.33" aria-hidden="true" focusable="false"><g class="splash-g" fill="currentColor">
+    <path d="M67.21,20.58c-2.17-.19-4.37-.29-6.63-.27-16.82.16-31.16,6.26-43.03,18.28C5.69,50.62-.16,65.04,0,81.86c.16,16.82,6.34,31.08,18.53,42.78v.49c12.02,11.7,26.45,17.43,43.27,17.18,1.83-.03,3.63-.14,5.41-.3V20.58Z"/>
+    <polygon points="114.79 35.51 114.79 0 74.15 0 74.15 162.33 114.79 162.33 114.79 126.81 128.48 126.81 128.48 142.33 169.12 142.33 169.12 20 128.48 20 128.48 35.51 114.79 35.51"/>
+    <rect class="splash-bar" x="176.29" y="20.41" width="43.91" height="121.92"/>
+  </g></svg>
+</div>
 <div class="app">
   <header class="top" id="top">
     <a class="brand press" href="./" aria-label="CHI Kit, home" data-home><span data-logo></span></a>
@@ -524,9 +547,34 @@ function clashGroups() {
 }
 const clashCount = () => clashGroups().length;
 
+// the loading screen: p from 0 to 1 stretches the I of the mark, and the mark stays centred as it grows
+const splash = document.getElementById('splash'), SPLASH_T0 = performance.now();
+function splashAt(p) {
+  if (!splash) return;
+  const w = 43.91 + 400 * Math.max(0, Math.min(1, p));
+  splash.style.setProperty('--grow', w / 43.91); splash.style.setProperty('--shift', (620.2 - (176.29 + w)) / 2 + 'px');
+  splash.setAttribute('aria-valuenow', Math.round(p * 100));
+}
+splashAt(0);
+async function hideSplash() {
+  if (!splash || splash.classList.contains('done')) return;
+  splashAt(1);
+  await new Promise(r => setTimeout(r, Math.max(400, 900 - (performance.now() - SPLASH_T0))));   // long enough to see it fill
+  splash.classList.add('done'); setTimeout(() => splash.remove(), 400);
+}
+// fetch JSON, reporting how much has arrived. Servers that compress don't say the real size, so `expected` stands in.
+async function fetchJSON(url, expected, onPart) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok || !r.body?.getReader) return r.json();
+  const len = +r.headers.get('content-length'), total = len && !r.headers.get('content-encoding') ? len : expected;
+  const reader = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onPart(Math.min(1, got / total)); }
+  const all = new Uint8Array(got); let o = 0; for (const c of parts) { all.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
 async function loadProgramme() {
   const base = `data/app/${st.source}/`;
-  P = await (await fetch(base + 'programme.json', { cache: 'no-cache' })).json(); P.base = base;
+  P = await fetchJSON(base + 'programme.json', 1.32e6, f => splashAt(f * .6)); P.base = base;
   const f = o => new Intl.DateTimeFormat('en-GB', { timeZone: P.conf.tz, ...o });
   const t = f({ hour: '2-digit', minute: '2-digit', hour12: false }), wd = f({ weekday: 'short' }), wl = f({ weekday: 'long' }), dk = f({ year: 'numeric', month: '2-digit', day: '2-digit' });
   fmtTime = ms => t.format(ms); fmtWd = ms => wd.format(ms); fmtDayName = ms => wl.format(ms); dayKey = ms => dk.format(ms);
@@ -542,7 +590,9 @@ async function loadProgramme() {
   const map = new Map();
   for (const s of Object.values(SE)) if (s.start) { const k = dayKey(s.start); if (!map.has(k) || map.get(k) > s.start) map.set(k, s.start); }
   DAYS = [...map.entries()].sort((a, b) => a[1] - b[1]).map(([k, ms]) => ({ key: k, ms, name: fmtDayName(ms) }));
-  try { KN = await (await fetch(base + 'knowledge.json', { cache: 'no-cache' })).json(); } catch { KN = { topics: [] }; }
+  splashAt(.65);
+  try { KN = await fetchJSON(base + 'knowledge.json', 7.7e5, f => splashAt(.65 + f * .3)); } catch { KN = { topics: [] }; }
+  splashAt(.97);
 }
 let absP = null;
 const abstracts = () => (absP ||= fetch(P.base + 'abstracts.json', { cache: 'no-cache' }).then(r => r.json()).then(a => (ABS = a)).catch(() => (ABS = {})));
@@ -1125,6 +1175,8 @@ const facts = () => `<dl class="facts"><div><dt>Theme</dt><dd>Bridges</dd></div>
 const topTypes = (t, n) => { const c = {}; BY_TRACK[t].forEach(i => c[i.type] = (c[i.type] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n); };
 const isKeynote = i => /keynote|plenary/i.test(typeOf(i).name);
 
+const cityPhoto = () => `<figure class="city-photo"><img src="assets/pittsburgh.jpg" width="960" height="638" loading="lazy" alt="Pittsburgh’s yellow Roberto Clemente Bridge over the Allegheny River at dusk, with downtown towers lit up behind it.">
+  <figcaption>The Roberto Clemente Bridge, Pittsburgh. Photo: <a href="https://commons.wikimedia.org/wiki/File:Pittsburgh,PA_(4289091713).jpg" target="_blank" rel="noopener">Richard Freeman<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0<span class="sr-only"> (opens in a new tab)</span></a></figcaption></figure>`;
 const A = {
   hello: () => ({ html: say('Hi! I know the whole CHI 2027 program: the talks, the people, the rooms and the days. Ask me about a topic, a person, a day, or the conference itself.'),
     follow: ['What is CHI?', 'My first CHI', 'Creativity and AI', 'Where is CHI?'] }),
@@ -1133,11 +1185,11 @@ const A = {
     `<p class="say" style="margin-top:16px">Tap the bookmark on anything to save it to your plan, then ask me for “my plan”.</p>`, follow: [] }),
   about: () => ({ html: say('<b>CHI</b> (say “kai”) is the ACM Conference on Human Factors in Computing Systems: the premier international conference on human-computer interaction.',
       'Each year researchers, designers, practitioners and students from around the world meet to share how people and technology shape each other.',
-      'In 2027 it comes to Pittsburgh, and the theme is <b>bridges</b>. Taken from the city’s yellow bridges, it’s about connecting across divides: between disciplines, between research and practice, between technology and human values, and between communities and the systems they build.') + facts() +
+      'In 2027 it comes to Pittsburgh, and the theme is <b>bridges</b>. Taken from the city’s yellow bridges, it’s about connecting across divides: between disciplines, between research and practice, between technology and human values, and between communities and the systems they build.') + cityPhoto() + facts() +
       `<p class="say" style="margin-top:16px">The program has two sides: <b>Research</b>, where new work is presented, and <b>Community</b>, where people meet and make things together.</p>`,
     follow: ['Meet people', 'What’s in Community?', 'Where is CHI?', 'How do I register?'] }),
   where: () => ({ html: say(`CHI 2027 is at the <b>${CONF.venue}</b> in downtown ${CONF.city}, from ${CONF.dates.replace('–', ' to ')}.`,
-      'Pittsburgh sits where the Allegheny and Monongahela rivers meet. A steel city turned hub for culture and technology, with riverfront parks, world-class museums and universities. With more than 400 bridges, it’s known as the City of Bridges, which is where this year’s theme comes from.') +
+      'Pittsburgh sits where the Allegheny and Monongahela rivers meet. A steel city turned hub for culture and technology, with riverfront parks, world-class museums and universities. With more than 400 bridges, it’s known as the City of Bridges, which is where this year’s theme comes from.') + cityPhoto() +
       `<div class="actions"><a class="btn line press" href="https://www.google.com/maps/search/?api=1&query=David%20L.%20Lawrence%20Convention%20Center%2C%20Pittsburgh" target="_blank" rel="noopener">Open the venue in Maps ${ic.ext(16)}<span class="sr-only"> (opens in a new tab)</span></a></div>`,
     follow: ['When is CHI?', 'How do I register?', 'What is CHI?'] }),
   when: () => ({ html: say(`CHI 2027 runs for five days, <b>${CONF.days}</b>, in Pittsburgh.`, 'Each day has its own mix of keynotes, paper sessions, workshops and meet-ups. Pick a day to see what’s on.'),
@@ -1530,21 +1582,23 @@ function homeCards() {
 }
 // a conversation is named after its most recent question about something specific (a topic or a person), else its last question
 const convoTitle = qs => [...qs].reverse().find(q => findTopics(q).topics.length || findPerson(q)) || qs[qs.length - 1];
+// the three things most people need first, listed before your recent conversations
+const STARTS = [['First time at CHI?', 'My first CHI'], ['Plan my days', 'Plan my day'], ['Who should I meet?', 'Who should I meet?']];
 function welcome() {
   const known = !!(P && KN?.topics?.length);
   const name = qs => known ? convoTitle(qs) : qs[qs.length - 1];
   const recents = [...(chatLog.length ? [{ t: name(chatLog), act: 'chat' }] : []), ...convos.map((c, i) => ({ t: name(c.qs), i }))].slice(0, 6);
-  const pill = r => `<button class="press" ${r.act ? `data-act="chat"` : `data-convo="${r.i}"`}>${esc(short(r.t))}</button>`;
+  const pill = r => `<button class="press past" ${r.act ? `data-act="chat"` : `data-convo="${r.i}"`}>${esc(short(r.t))}</button>`;
   home.innerHTML = `<section class="welcome hm">
     <div class="hm-top">
       <p class="kick"><i></i>CHI Kit</p>
-      <h1 id="home-h" tabindex="-1">What do you want to know about CHI?</h1>
-      <p class="sub">Your way into, through and out of CHI 2027, ${CONF.dates.replace(', 2027', '')} in Pittsburgh.</p>
+      <h1 id="home-h" tabindex="-1">Ask anything. Plan everything. Make the most of CHI.</h1>
+      <p class="sub">Explore sessions, find people, build your schedule, and get answers about CHI 2027, ${CONF.dates.replace(', 2027', '')} in Pittsburgh.</p>
     </div>
     <div class="hm-bottom">
       ${recents.length
-        ? `<h2 class="hm-h">${ic.history(16)} Recent conversations</h2><div class="recents">${recents.map(pill).join('')}</div>`
-        : `<h2 class="hm-h">${ic.history(16)} Try asking</h2><div class="recents">${['What is CHI?', 'Where is CHI?', 'Creativity and AI', 'My first CHI', 'Accessibility', 'Award winners'].map(q => `<button class="press" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}
+        ? `<h2 class="hm-h">${ic.history(16)} Start or pick up where you left off</h2><div class="recents">${STARTS.map(([label, q]) => `<button class="press" data-ask="${esc(q)}">${esc(label)}</button>`).join('')}${recents.map(pill).join('')}</div>`
+        : `<h2 class="hm-h">${ic.history(16)} Try asking</h2><div class="recents">${[...STARTS, ...['What is CHI?', 'Creativity and AI', 'Accessibility'].map(q => [q, q])].map(([label, q]) => `<button class="press" data-ask="${esc(q)}">${esc(label)}</button>`).join('')}</div>`}
       <div class="cards" role="group" aria-label="Shortcuts">${homeCards().map(([icon, label, q, act]) => `<button class="card press" ${act ? `data-act="${act}"` : `data-ask="${esc(q)}"`}>${icon(21)}<span>${esc(label)}</span></button>`).join('')}</div>
       <p class="credit">${CREDIT}</p>
     </div>
@@ -1599,14 +1653,35 @@ function summaryOf(b) {
   const first = b.querySelector('.say, .profile h2')?.textContent.trim() || 'Answer ready.';
   return 'CHI Kit: ' + (first.length > 160 ? first.slice(0, 157).replace(/\s+\S*$/, '') + '…' : first);
 }
-async function ask(text, { animate = true, record = true } = {}) {
+// Asked before in this chat: go back to that answer instead of repeating it. Answers that change with the time
+// or with what you've saved (now, your plan, notes, people, your card, the recap) are always worked out afresh.
+const normQ = q => q.toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
+const FRESH = new Set(['now', 'plan', 'build', 'meet', 'recap', 'notes', 'met', 'card']);
+function recall(text) {
+  const n = normQ(text), q = [...log.querySelectorAll('.msg.user')].reverse().find(u => u.dataset.qn === n);
+  if (!q || FRESH.has(understand(text).kind)) return false;
+  const b = q.nextElementSibling; if (!b?.classList.contains('bot')) return false;
+  if (view !== 'chat') showChat(true, 'none');
+  fold(false); closeTray();
+  log.querySelectorAll('.recall-note').forEach(x => x.remove());
+  b.insertAdjacentHTML('beforeend', `<div class="recall-note"><span>You asked this earlier.</span><button class="btn line sm press" data-act="ask-again" data-q="${esc(text)}">Answer again</button></div>`);
+  q.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+  [q, b].forEach(x => { x.classList.remove('recalled'); void x.offsetWidth; x.classList.add('recalled'); });
+  setTimeout(() => [q, b].forEach(x => x.classList.remove('recalled')), 1800);
+  q.querySelector('.q').setAttribute('tabindex', '-1'); q.querySelector('.q').focus({ preventScroll: true });
+  announce('You asked this earlier. Showing that answer.');
+  return true;
+}
+async function ask(text, { animate = true, record = true, again = false } = {}) {
   text = text.trim().slice(0, 300); if (!text) return;
+  if (record && !again && recall(text)) return;
   if (record) { chatLog.push(text); keepHistory(); }   // before showChat, which falls back to home when there's nothing to show
   if (view !== 'chat' && record) showChat(true, 'none');
   fold(false);
   document.querySelector('[data-newbtn]').hidden = false;
   closeTray();
-  const u = document.createElement('div'); u.className = 'msg user' + (animate ? ' enter' : ''); u.innerHTML = `<h2 class="q"><span class="sr-only">You asked: </span>${esc(text)}</h2>`;
+  const u = document.createElement('div'); u.className = 'msg user' + (animate ? ' enter' : ''); u.dataset.qn = normQ(text);
+  log.querySelectorAll('.recall-note').forEach(x => x.remove()); u.innerHTML = `<h2 class="q"><span class="sr-only">You asked: </span>${esc(text)}</h2>`;
   const b = document.createElement('div'); b.className = 'msg bot';
   b.innerHTML = `<div class="who"><i></i>CHI Kit</div><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>`;
   log.append(u, b);
@@ -2236,6 +2311,7 @@ document.addEventListener('click', e => {
       convos = []; keepConvos(); chatLog = []; keepHistory(); RES.clear(); log.innerHTML = ''; chatY = null; closeMenu(); showHome(); toast('Conversations cleared'); return;
     case 'chat': showChat(true, 'keep', true); return;
     case 'go-home': closeTray(); showHome(true, true); return;
+    case 'ask-again': t.closest('.recall-note')?.remove(); return ask(t.dataset.q, { again: true });
     case 'card': case 'met': { cardEditing = false; const from = t.closest('.menu, .sheet') ? menuBtn : t; closeMenu(); openSheet(t.dataset.act, 0, from); return; }
     case 'share-card': if (navigator.share) { navigator.share({ title: `${cleanCard(myCard).n} · CHI 2027`, url: cardLink(myCard) }).catch(() => {}); return; }   // falls through to copy
     case 'share-recap': { const text = recapText();
@@ -2293,6 +2369,7 @@ document.querySelectorAll('[data-x]').forEach(b => b.innerHTML = ic.x(22));
 document.querySelector('[data-sheet-back]').innerHTML = I('<path d="M19 12H5M11 18l-6-6 6-6"/>', 22);
 
 const ready = loadProgramme();
+ready.finally(hideSplash);
 loadNotes();
 (async () => {
   const q0 = new URLSearchParams(location.search).get('q') || (location.hash.startsWith('#q/') ? decodeURIComponent(location.hash.slice(3)) : '');

@@ -4,6 +4,8 @@ Your way into, through and out of CHI 2027. CHI Kit is a mobile-first web app fo
 
 It runs entirely in the browser. There is no server, no login and no AI model: questions are understood and answered on the device, from the official programme data. Your plan and your questions never leave your phone.
 
+On a phone, "Add to Home Screen" installs it as an app with the CHI icon (`manifest.webmanifest`). Installed, iPhone keeps its notes and contacts instead of clearing site data after a week without use.
+
 ## Run it
 
 It loads JSON, so open it through a local server, not as a file:

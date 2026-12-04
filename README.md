@@ -24,6 +24,7 @@ Then open http://localhost:4827.
 - **People to meet:** "Who should I meet if I work on haptics?", "people to meet in accessibility on Tuesday", or just "Meet people", which reads your plan to work out what you care about. Each person comes with why (how much of their work is on the topic, awards, sessions they chair), when and where to catch them, and a tap to add their talks to your plan. Co-authors of exactly the same work are shown once, so one paper can't fill the list.
 - **Planning:** "Plan my Tuesday around accessibility and AI" drafts a day (or the week) from the best-matching session in each time slot, with no clashes and around what you've already saved. Save it in one tap.
 - **Now and next:** during CHI, "What's on now?" says where you should be, what's next in your plan and how long you have, and what's happening now or starting next, ranked by what your plan is about. Before CHI it counts down and offers a preview of any moment, e.g. "Preview Tuesday at 10:45" (and "Stop previewing").
+- **Contact card:** "My contact card" (or the menu) makes a QR code of the details you choose to share. Anyone can scan it with their phone camera, without CHI Kit. The details travel in the link's `#` part, which browsers never send to a server. Opening someone's code lets you add them to "People you met", with a note and the session you were in, or save them to your phone's contacts.
 - **Your plan:** "what have I saved", "my plan for Tuesday", "saved workshops". Saving is the bookmark on any item. If something you save overlaps your plan, you're told straight away and can keep one, keep both, or move it to another time it runs. The plan marks clashes, free time and moves to another part of the venue.
 
 ## Data
@@ -47,4 +48,4 @@ When the CHI 2027 feed goes live in April 2027, download it to `data/chi2027/lat
 
 Programme data © ACM CHI, licensed under CC BY-NC-SA 4.0. The credit line is shown on the start screen and in the menu. The files under `data/` are derived from that data and carry the same licence.
 
-CHI Kit collects nothing. Your plan and your conversations (the current one and up to eight past ones) are kept in the browser's localStorage, on your device only. "Clear conversation history" in the menu removes them.
+CHI Kit collects nothing. Your plan, your conversations (the current one and up to eight past ones), your contact card and the people you met are kept in the browser's localStorage, on your device only. "Clear conversation history" in the menu removes them.

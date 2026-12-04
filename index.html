@@ -299,6 +299,34 @@ b.warn { color: var(--warn); }
 .pnote.head { font-size: 14px; color: var(--text); padding-top: 18px; }
 .pnote.head .num { color: var(--accent); }
 
+/* contact card */
+.qr { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 18px 0 4px; text-align: center; }
+.qr svg { display: block; width: min(264px, 100%); height: auto; }
+.qr p { margin: 0; display: flex; flex-direction: column; font-size: 15px; }
+.qr p b { font-weight: 600; font-size: 17px; }
+.qr p span, .met span, .met small { color: var(--text-2); }
+.cardform .err { margin: 6px 0 0; font-size: 13px; color: var(--warn); }
+.cardform [aria-invalid="true"] { border-color: var(--warn); }
+.card-actions { flex-wrap: nowrap; }
+.card-actions .btn { flex: 1; min-width: 0; padding: 0 12px; white-space: nowrap; }
+.card-actions .icon-only { flex: none; width: 44px; padding: 0; }
+.cardform label, .note-f { display: block; margin-top: 14px; font-size: 13px; color: var(--text-2); }
+.cardform label span, .note-f span { color: var(--text-3); }
+.cardform input, .note-f input { display: block; width: 100%; min-height: 46px; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--text); background: #181817; border: 1px solid var(--surface-line); }
+.cardform input:hover, .note-f input:hover { border-color: var(--surface-line-hover); }
+.cardform input:focus, .note-f input:focus { border-color: var(--text-3); }
+.cardform input::placeholder, .note-f input::placeholder { color: var(--text-3); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 14px; }
+.links a { color: var(--text); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.met { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+.met b { font-size: 16px; font-weight: 600; }
+.met small { font-size: 13px; margin-top: 2px; }
+.met p { margin: 6px 0 0; color: #d4d4cf; }
+.met .row { display: flex; gap: 8px; margin-top: 10px; }
+.btn.sm { min-height: 38px; padding: 0 14px; font-size: 13px; }
+.btn.ghost { color: var(--text-2); }
+.btn.ghost:hover { color: var(--text); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
@@ -368,6 +396,7 @@ const ic = {
   doc: s => I('<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>', s),
   groups: s => I('<path d="M3 5h12v8H8l-5 4zM9 16v1h7l5 4V9h-3"/>', s),
   pin: s => I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><path d="M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>', s),
+  qr: s => I('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z"/>', s),
   history: s => I('<path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5M12 7.5V12l3 2"/>', s),
   chat: s => I('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/>', s),
   edit: s => I('<path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/>', s),
@@ -669,8 +698,12 @@ function nowReading(q) {
   }
   return { kind: 'now' };
 }
+const CARD_RE = /\b(?:my (?:contact )?(?:card|details|qr(?: code)?)|(?:contact|business) card|share (?:my )?(?:contacts?|details|card|info)|exchange (?:contacts|details)|qr code)\b/i;
+const MET_RE = /\b(?:people (?:i(?:'ve|’ve| have)? )?met|who (?:did|have) i met|my contacts|contacts i(?:'ve|’ve| have)? (?:saved|met))\b/i;
 function understand(raw) {
   const q = raw.trim();
+  if (CARD_RE.test(q)) return { kind: 'card' };
+  if (MET_RE.test(q)) return { kind: 'met' };
   if (NOW_RE.test(q) || PREVIEW_RE.test(q) || /\bstop preview/i.test(q)) return nowReading(q);
   if (MEET_RE.test(q)) return meetReading(q);
   if (BUILD_RE.test(q)) return buildReading(q);
@@ -1153,6 +1186,15 @@ const A = {
     return { html, follow };
   },
   smart: u => smartAnswer(u),
+  card: () => ({ html: say(myCard.n ? 'Here’s your contact card. Show the code and people scan it with their phone camera. They don’t need CHI Kit.'
+      : 'Make a contact card and anyone at CHI can scan it with their phone camera to get your details. They don’t need CHI Kit, and your card stays on your phone.') +
+      `<div class="actions"><button class="btn solid press" data-act="card">${myCard.n ? 'Show my code' : 'Make my card'}</button></div>`, follow: ['People I met', 'Meet people'] }),
+  met: () => {
+    const names = met.slice(0, 3).map(m => `<b translate="no">${esc(m.n)}</b>`);
+    return { html: say(met.length ? `You’ve saved ${plural(met.length, 'person', 'people')}: ${met.length > 3 ? names.join(', ') + ` and ${met.length - 3} more` : listWords(names)}.`
+        : 'Nobody yet. When someone shows you their CHI Kit code, scan it with your phone camera and tap “Add to people I met”. They’ll be kept here for after CHI.') +
+      `<div class="actions"><button class="btn ${met.length ? 'solid' : 'line'} press" data-act="${met.length ? 'met' : 'card'}">${met.length ? 'See people you met' : 'Make your own card'}</button></div>`, follow: ['My contact card', 'Meet people'] };
+  },
   none: () => ({ html: say('I couldn’t find that in the program. Try a topic, a method, a day or someone’s name, or pick one of these:'), follow: ['Accessibility', 'Creativity and AI', 'Health', 'What’s on Tuesday?', 'Award winners'] }),
 };
 const INTENT_FOLLOW = { first: ['Keynotes', 'Meet people', 'What’s on Monday?'], student: ['Mentoring', 'Meet people', 'Award winners'], career: ['Panels', 'Meet people'],
@@ -1361,7 +1403,7 @@ function archiveCurrent() { if (chatLog.length) { convos.unshift({ qs: chatLog.s
 
 const SUGGEST = [
   ['What is CHI?', 'var(--accent)'], ['Where is CHI?', 'var(--accent)'], ['Creativity and AI', 'var(--research)'], ['My first CHI', 'var(--community)'],
-  ['Accessibility', 'var(--research)'], ['Plan my day', 'var(--accent)'], ['Meet people', 'var(--community)'], ['Award winners', '#c8960c'], ['How do I register?', 'var(--accent)'], ['What’s on now?', 'var(--accent)'],
+  ['Accessibility', 'var(--research)'], ['Plan my day', 'var(--accent)'], ['Meet people', 'var(--community)'], ['My contact card', 'var(--community)'], ['Award winners', '#c8960c'], ['How do I register?', 'var(--accent)'], ['What’s on now?', 'var(--accent)'],
 ];
 const tagHTML = ([t, c]) => `<button class="tag press" data-ask="${esc(t)}" style="--c:${c}"><i></i>${esc(t)}</button>`;
 /* ---------- Home and chat: two views. The logo goes home; home links back into the conversation. ---------- */
@@ -1369,7 +1411,7 @@ const home = document.getElementById('home');
 // Home: the question up top; down by the chat box, your recent conversations and the main places to go
 function homeCards() {
   return [[ic.pin, 'About CHI 2027', 'What is CHI?'], [ic.doc, 'Research', 'What’s in Research?'], [ic.people, 'Community', 'What’s in Community?'],
-    [ic.clock, 'Keynotes', 'Keynotes'], [ic.bookmark, 'Award winners', 'Award winners'], [ic.cal, 'Your plan', 'My plan']];
+    [ic.clock, 'Keynotes', 'Keynotes'], [ic.qr, 'Contact card', '', 'card'], [ic.cal, 'Your plan', 'My plan']];   // Award winners is already in Try asking
 }
 // a conversation is named after its most recent question about something specific (a topic or a person), else its last question
 const convoTitle = qs => [...qs].reverse().find(q => findTopics(q).topics.length || findPerson(q)) || qs[qs.length - 1];
@@ -1388,7 +1430,7 @@ function welcome() {
       ${recents.length
         ? `<h2 class="hm-h">${ic.history(16)} Recent conversations</h2><div class="recents">${recents.map(pill).join('')}</div>`
         : `<h2 class="hm-h">${ic.history(16)} Try asking</h2><div class="recents">${['What is CHI?', 'Where is CHI?', 'Creativity and AI', 'My first CHI', 'Accessibility', 'Award winners'].map(q => `<button class="press" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}
-      <div class="cards" role="group" aria-label="Shortcuts">${homeCards().map(([icon, label, q], k) => `<button class="card press" data-ask="${esc(q)}">${icon(21)}<span>${esc(label)}</span></button>`).join('')}</div>
+      <div class="cards" role="group" aria-label="Shortcuts">${homeCards().map(([icon, label, q, act]) => `<button class="card press" ${act ? `data-act="${act}"` : `data-ask="${esc(q)}"`}>${icon(21)}<span>${esc(label)}</span></button>`).join('')}</div>
       <p class="credit">${CREDIT}</p>
     </div>
   </section>`;
@@ -1514,11 +1556,11 @@ function openSheet(kind, id, trigger, back) {
   if (isNew) { sheetReturn = trigger; sheetHist = []; }
   else if (!back && sheetCur) sheetHist.push(sheetCur);
   sheetCur = { kind, id: +id };
-  const x = kind === 'item' ? IT[id] : kind === 'session' ? SE[id] : null;
+  const x = kind === 'item' ? IT[id] : kind === 'session' ? SE[id] : null, OWN = { card: 'Contact card', met: 'People you met', contact: 'Contact' };
   document.querySelector('[data-sheet-back]').hidden = !sheetHist.length;
   document.querySelector('[data-sheet-k]').innerHTML = kind === 'item' ? `<span style="color:${TRACK[x.track].accent}">${TRACK[x.track].name} · ${esc(typeLabel(typeOf(x).name))}</span>`
-    : kind === 'session' ? `<span style="color:${TRACK[x.track].accent}">Session</span>` : '<span style="color:var(--accent)">Person</span>';
-  sheetBody.innerHTML = kind === 'item' ? itemSheetHTML(x) : kind === 'session' ? sessionSheetHTML(x) : profileHTML(id, true);
+    : kind === 'session' ? `<span style="color:${TRACK[x.track].accent}">Session</span>` : `<span style="color:var(--accent)">${OWN[kind] || 'Person'}</span>`;
+  sheetBody.innerHTML = kind === 'item' ? itemSheetHTML(x) : kind === 'session' ? sessionSheetHTML(x) : kind === 'card' ? cardSheetHTML() : kind === 'met' ? metSheetHTML() : kind === 'contact' ? contactSheetHTML(incoming) : profileHTML(id, true);
   sheetBody.scrollTop = 0;
   sheet.inert = false; sheet.classList.add('open'); scrim.classList.add('on'); behind(true);
   if (isNew) setTimeout(() => sheet.querySelector('[data-act="close-sheet"]').focus(), 60);
@@ -1532,19 +1574,198 @@ function behind(off) {
 }
 
 /* =========================================================================
+   Contact card. It lives on this device only; the QR code carries a link whose #fragment holds the card,
+   and browsers never send a #fragment to a server. Anyone can scan it with their phone camera.
+   ========================================================================= */
+const QR = (() => {   // QR code encoder (byte mode, ISO/IEC 18004), so the code is made on the phone
+  const EC = { L: [[-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+                   [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25], 1],
+               M: [[-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+                   [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49], 0] };
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = (v, e) => Math.floor(rawMods(v) / 8) - EC[e][0][v] * EC[e][1][v];
+  function divisor(d) { const r = Array(d).fill(0); r[d - 1] = 1; let root = 1; for (let i = 0; i < d; i++) { for (let j = 0; j < d; j++) { r[j] = mul(r[j], root); if (j + 1 < d) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+  function remainder(data, div) { const r = div.map(() => 0); for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; }
+  const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, x => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+    (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+  return function encode(text, e = 'M') {
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = 1; while (v <= 40 && 4 + (v < 10 ? 8 : 16) + bytes.length * 8 > dataCw(v, e) * 8) v++;
+    if (v > 40) throw new Error('Too long for a QR code');
+    const cap = dataCw(v, e) * 8, bits = [];
+    const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+    for (let p = 0xEC; bits.length < cap; p ^= 0xEC ^ 0x11) put(p, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => a << 1 | b, 0));
+    // split into blocks, add error correction, interleave
+    const nb = EC[e][1][v], ecLen = EC[e][0][v], raw = Math.floor(rawMods(v) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(ecLen), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const d = data.slice(k, k + shortLen - ecLen + (i < nShort ? 0 : 1)); k += d.length; const ec = remainder(d, div); if (i < nShort) d.push(0); blocks.push(d.concat(ec)); }
+    const cw = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - ecLen || j >= nShort) cw.push(b[i]); });
+    // draw
+    const size = v * 4 + 17, m = [...Array(size)].map(() => Array(size).fill(false)), fn = [...Array(size)].map(() => Array(size).fill(false));
+    const set = (x, y, on) => { m[y][x] = on; fn[y][x] = true; };
+    for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    for (const [cx, cy] of [[3, 3], [size - 4, 3], [3, size - 4]]) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); }
+    if (v > 1) {
+      const n = Math.floor(v / 7) + 2, step = v === 32 ? 26 : Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, pos = [6];
+      for (let p = size - 7; pos.length < n; p -= step) pos.splice(1, 0, p);
+      pos.forEach((a, i) => pos.forEach((b, j) => { if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) return;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+    }
+    const format = mask => {
+      const d = EC[e][2] << 3 | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = (d << 10 | r) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i)); set(8, size - 8, true);
+    };
+    format(0);
+    if (v >= 7) { let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = v << 12 | r;
+      for (let i = 0; i < 18; i++) { const on = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, on); set(c, a, on); } }
+    let k = 0;
+    for (let right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) { const x = right - j, y = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+        if (!fn[y][x] && k < cw.length * 8) { m[y][x] = ((cw[k >>> 3] >>> (7 - (k & 7))) & 1) === 1; k++; } } }
+    const flip = q => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && MASKS[q](x, y)) m[y][x] = !m[y][x]; };
+    const penalty = () => {
+      let p = 0, dark = 0;
+      for (let a = 0; a < size; a++) for (const row of [true, false]) { let run = 0, prev = null;
+        for (let b = 0; b < size; b++) { const c = row ? m[a][b] : m[b][a]; if (c === prev) run++; else { if (run >= 5) p += run - 2; run = 1; prev = c; } }
+        if (run >= 5) p += run - 2; }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = m[y][x]; if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) p += 3; }
+      m.forEach(r => r.forEach(c => { dark += c; })); return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    };
+    let best = 0, bestP = Infinity;
+    for (let q = 0; q < 8; q++) { flip(q); format(q); const p = penalty(); if (p < bestP) { bestP = p; best = q; } flip(q); }
+    flip(best); format(best);
+    return m;
+  };
+})();
+const qrSVG = (m, label) => { const q = 4, n = m.length + 2 * q; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + q} ${y + q}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`; };
+
+const CARD_KEY = 'chi-card', MET_KEY = 'chi-met';
+// key, label, autocomplete, type, placeholder, longest
+const CARD_FIELDS = [['n', 'Name', 'name', 'text', '', 60], ['r', 'Role and affiliation', 'organization', 'text', 'PhD student, Carnegie Mellon', 80], ['e', 'Email', 'email', 'email', '', 80],
+  ['w', 'Website', 'url', 'url', '', 100], ['s', 'LinkedIn, Bluesky or Mastodon', 'off', 'url', '', 100], ['i', 'What you work on', 'off', 'text', 'Accessibility, haptics, AI for older adults', 120]];
+let myCard = {}, met = [], incoming = null;
+try { myCard = JSON.parse(localStorage.getItem(CARD_KEY)) || {}; } catch {}
+try { met = JSON.parse(localStorage.getItem(MET_KEY)) || []; } catch {}
+const keepCard = () => { try { localStorage.setItem(CARD_KEY, JSON.stringify(myCard)); } catch {} };
+const keepMet = () => { try { localStorage.setItem(MET_KEY, JSON.stringify(met)); } catch {} };
+const cleanCard = c => Object.fromEntries(CARD_FIELDS.map(([k, , , , , max]) => [k, String(c?.[k] ?? '').replace(/\s+/g, ' ').trim().slice(0, max)]).filter(([, v]) => v));
+const b64u = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+const cardLink = c => location.origin + location.pathname + '#c/' + b64u(JSON.stringify(cleanCard(c)));
+function readCardHash(h = location.hash) {
+  if (!h.startsWith('#c/')) return null;
+  try { const c = cleanCard(JSON.parse(unb64u(h.slice(3)))); return c.n ? c : null; } catch { return null; }
+}
+const safeUrl = u => { if (!u) return ''; try { const x = new URL(/^https?:\/\//i.test(u) ? u : 'https://' + u); return /^https?:$/.test(x.protocol) && x.hostname.includes('.') ? x.href : ''; } catch { return ''; } };
+const safeEmail = e => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e || '') ? e : '';
+const linkText = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const sameContact = (a, b) => a.n.toLowerCase() === b.n.toLowerCase() && (a.e || '') === (b.e || '');
+const metDay = at => new Date(at).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+// where you are now, from your plan, so a saved contact remembers it (works in preview too)
+function whereNow() {
+  if (!P) return '';
+  const t = nowMs(), it = bag().map(x => IT[x]).filter(Boolean).find(i => { const s = slotOf(i); return s?.start && s.start <= t && t < endOf(s); });
+  return it ? short(slotOf(it).name) : '';
+}
+
+const vEsc = s => String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+function vcard(c) {
+  const parts = c.n.split(' '), family = parts.length > 1 ? parts.pop() : '', given = parts.join(' ');
+  const note = [c.i && 'Works on: ' + c.i, c.note, `Met at CHI 2027${c.where ? ', ' + c.where : ''}${c.at ? ' on ' + metDay(c.at) : ''}`].filter(Boolean).join('\n');
+  return ['BEGIN:VCARD', 'VERSION:3.0', `N:${vEsc(family)};${vEsc(given)};;;`, `FN:${vEsc(c.n)}`, c.r && `ORG:${vEsc(c.r)}`, safeEmail(c.e) && `EMAIL;TYPE=INTERNET:${c.e}`,
+    safeUrl(c.w) && `URL:${safeUrl(c.w)}`, safeUrl(c.s) && `URL:${safeUrl(c.s)}`, `NOTE:${vEsc(note)}`, 'END:VCARD'].filter(Boolean).join('\r\n');
+}
+function downloadVcf(cards, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([cards.map(vcard).join('\r\n') + '\r\n'], { type: 'text/vcard' }));
+  a.download = (name.replace(/[^\p{L}\p{N} .-]/gu, '').trim() || 'contact') + '.vcf';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+const contactLinks = c => [safeEmail(c.e) && `<a class="press" href="mailto:${esc(c.e)}">${esc(c.e)}</a>`, ...[c.w, c.s].map(safeUrl).filter(Boolean).map(u => `<a class="press" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(linkText(u))}<span class="sr-only"> (opens in a new tab)</span></a>`)].filter(Boolean);
+let cardEditing = false;
+// No card yet, or Edit: the form. Otherwise the code, ready to show.
+function cardSheetHTML() {
+  const c = cleanCard(myCard), edit = cardEditing || !c.n;
+  if (!edit) return `<h2 id="sheet-title">Your contact card</h2>
+    <p class="hint">Show this code. People scan it with their phone camera and get your details. They don’t need CHI Kit.</p>
+    <div class="qr">${qrSVG(QR(cardLink(c)), `QR code with the contact card of ${c.n}`)}
+      <p translate="no"><b>${esc(c.n)}</b>${c.r ? `<span>${esc(c.r)}</span>` : ''}</p></div>
+    <div class="actions card-actions"><button class="btn solid press" data-act="share-card">${I('<path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8"/>', 18)}Share link</button>
+      <button class="btn line press" data-act="copy-card">${I('<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>', 18)}Copy link</button>
+      <button class="btn line press icon-only" data-act="edit-card" aria-label="Edit your card" title="Edit your card">${ic.edit(18)}</button></div>
+    <p class="hint">Saved only on this phone. It’s shared only when someone scans your code or you send the link.</p>`;
+  return `<h2 id="sheet-title">${c.n ? 'Edit your card' : 'Make your contact card'}</h2>
+    <p class="hint">Add what you’re happy to share. Only your name is needed. When you save, you get a QR code that anyone can scan with their phone camera.</p>
+    <form class="cardform" data-cardform novalidate>
+      ${CARD_FIELDS.map(([k, l, ac, ty, ph, max]) => `<label>${l}${k === 'n' ? '' : ' <span>(optional)</span>'}<input name="${k}" type="${ty}" autocomplete="${ac}" maxlength="${max}"${k === 'n' ? ' aria-describedby="card-err"' : ''}${ty === 'email' ? ' inputmode="email" autocapitalize="off"' : ty === 'url' ? ' inputmode="url" autocapitalize="off"' : ''}${ph ? ` placeholder="${esc(ph)}"` : ''} value="${esc(myCard[k] || '')}"></label>${k === 'n' ? '<p class="err" id="card-err" hidden>Add your name to make your card.</p>' : ''}`).join('')}
+      <div class="actions"><button type="submit" class="btn solid press">Save and show my code</button>${c.n ? '<button type="button" class="btn line press" data-act="cancel-card">Cancel</button>' : ''}</div>
+    </form>
+    <p class="hint">Saved only on this phone.</p>`;
+}
+function showCard(edit) {
+  cardEditing = edit; sheetBody.innerHTML = cardSheetHTML(); sheetBody.scrollTop = 0;
+  (edit ? sheetBody.querySelector('[name="n"]') : sheetBody.querySelector('[data-act="share-card"]'))?.focus({ preventScroll: true });
+}
+function metSheetHTML() {
+  return `<h2 id="sheet-title">People you met</h2>
+    ${met.length ? `<p class="hint">${plural(met.length, 'person', 'people')}, saved only on this phone.</p>` : `<p class="hint">Nobody yet. When someone shows you their CHI Kit code, scan it with your phone camera and tap “Add to people I met”.</p>`}
+    <div class="metlist">${met.map((m, i) => `<div class="met">
+      <b translate="no">${esc(m.n)}</b>${m.r ? `<span>${esc(m.r)}</span>` : ''}${m.i ? `<span>Works on: ${esc(m.i)}</span>` : ''}
+      <small>Met ${metDay(m.at)}${m.where ? ' · ' + esc(m.where) : ''}</small>${m.note ? `<p>${esc(m.note)}</p>` : ''}
+      <div class="links">${contactLinks(m).join('')}</div>
+      <div class="row"><button class="btn line sm press" data-act="vcf-met" data-i="${i}">Save to phone contacts</button><button class="btn sm ghost press" data-act="drop-met" data-i="${i}" aria-label="Remove ${esc(m.n)}">Remove</button></div>
+    </div>`).join('')}</div>
+    <div class="actions">${met.length > 1 ? `<button class="btn solid press" data-act="vcf-all">Save all to phone contacts</button>` : ''}<button class="btn line press" data-act="card">Your contact card</button></div>`;
+}
+function contactSheetHTML(c) {
+  const kept = met.some(m => sameContact(m, c)), where = whereNow();
+  return `<h2 id="sheet-title" translate="no">${esc(c.n)}</h2>
+    ${c.r ? `<p class="hint" style="margin:0">${esc(c.r)}</p>` : ''}${c.i ? `<p class="hint">Works on: ${esc(c.i)}</p>` : ''}
+    <div class="links">${contactLinks(c).join('')}</div>
+    <label class="note-f blk">Note <span>(optional)</span><input data-metnote type="text" maxlength="200" autocomplete="off" placeholder="${esc(where ? 'Met at ' + where : 'Where you met, what you talked about')}"></label>
+    <div class="actions"><button class="btn ${kept ? 'line' : 'solid'} press" data-act="keep-contact"${kept ? ' aria-pressed="true"' : ''}>${kept ? 'In people you met' : 'Add to people I met'}</button><button class="btn line press" data-act="vcf-contact">Save to phone contacts</button></div>
+    <p class="hint">Saved only on this phone. After CHI you’ll find them under People you met.</p>`;
+}
+function openContactFromHash() {
+  const c = readCardHash(); if (!c) return false;
+  incoming = c; history.replaceState(null, '', location.pathname + location.search);
+  closeMenu(); openSheet('contact', 0, document.querySelector('[data-menubtn]'));
+  return true;
+}
+sheetBody.addEventListener('submit', e => {
+  const f = e.target.closest('[data-cardform]'); if (!f) return;
+  e.preventDefault();
+  const draft = Object.fromEntries(new FormData(f)), c = cleanCard(draft), name = f.querySelector('[name="n"]');
+  if (!c.n) { name.setAttribute('aria-invalid', 'true'); f.querySelector('#card-err').hidden = false; name.focus(); return; }
+  const isNew = !cleanCard(myCard).n;
+  myCard = c; keepCard(); showCard(false);
+  toast(isNew ? 'Your card is ready' : 'Card updated');
+});
+sheetBody.addEventListener('input', e => { const n = e.target.closest('[data-cardform] [name="n"]'); if (n?.value.trim()) { n.removeAttribute('aria-invalid'); sheetBody.querySelector('#card-err').hidden = true; } });
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#c/')) openContactFromHash(); });
+
+/* =========================================================================
    Menu
    ========================================================================= */
 const menu = document.getElementById('menu'), menuScrim = document.querySelector('[data-menu-scrim]'), menuBtn = document.querySelector('[data-menubtn]');
 const MENU = [
   ['The conference', [['What is CHI?', 'About CHI 2027'], ['Where is CHI?', 'Where and when'], ['How do I register?', 'Register'], ['Code of conduct', 'Code of conduct']]],
   ['The program', [['What’s in Research?', 'Research', 'Papers, posters and talks'], ['What’s in Community?', 'Community', 'Workshops, panels and meet-ups'], ['Keynotes', 'Keynotes'], ['Award winners', 'Award winners'], ['When is CHI?', 'Day by day']]],
-  ['You', [['My plan', 'Your plan', 'What you’ve saved'], ['My first CHI', 'First time at CHI?']]],
+  ['You', [['My plan', 'Your plan', 'What you’ve saved'], ['', 'Your contact card', 'Share your details with a QR code', 'card'], ['', 'People you met', 'Contacts you’ve saved', 'met'], ['My first CHI', 'First time at CHI?']]],
 ];
 let menuOpenGrp = null;
 function renderMenu() {
   document.getElementById('menu-body').innerHTML = `<button class="btn solid press new" data-act="new">${ic.plus(18)} New chat</button>` +
     MENU.map(([g, rows], k) => `<button class="grp" data-grp="${k}" aria-expanded="${menuOpenGrp === k}" aria-controls="grp-${k}"><span>${g}</span>${ic.chev(16)}</button>` +
-      `<div class="grp-items" id="grp-${k}"${menuOpenGrp === k ? '' : ' hidden'}>${rows.map(([q, l, s]) => `<button class="item press" data-ask="${esc(q)}"><span>${esc(l)}${s ? `<small>${esc(s)}</small>` : ''}</span>${ic.chev(18)}</button>`).join('')}</div>`).join('') +
+      `<div class="grp-items" id="grp-${k}"${menuOpenGrp === k ? '' : ' hidden'}>${rows.map(([q, l, s, act]) => `<button class="item press" ${act ? `data-act="${act}"` : `data-ask="${esc(q)}"`}><span>${esc(l)}${s ? `<small>${esc(s)}</small>` : ''}</span>${ic.chev(18)}</button>`).join('')}</div>`).join('') +
     `<button class="item clear press" data-act="clear-history"><span>Clear conversation history<small>Your questions are kept only on this device</small></span></button>` +
     `<p class="credit">${CREDIT}</p>`;
 }
@@ -1642,6 +1863,27 @@ document.addEventListener('click', e => {
       if (!confirm('Clear all your conversations from this device? Your plan stays.')) return;
       convos = []; keepConvos(); chatLog = []; keepHistory(); RES.clear(); log.innerHTML = ''; chatY = null; closeMenu(); showHome(); toast('Conversations cleared'); return;
     case 'chat': showChat(true, 'keep', true); return;
+    case 'card': case 'met': { cardEditing = false; const from = t.closest('.menu, .sheet') ? menuBtn : t; closeMenu(); openSheet(t.dataset.act, 0, from); return; }
+    case 'share-card': if (navigator.share) { navigator.share({ title: `${cleanCard(myCard).n} · CHI 2027`, url: cardLink(myCard) }).catch(() => {}); return; }   // falls through to copy
+    case 'edit-card': return showCard(true);
+    case 'cancel-card': return showCard(false);
+    case 'copy-card': navigator.clipboard?.writeText(cardLink(myCard)).then(() => toast('Link copied'), () => toast('Couldn’t copy the link')); return;
+    case 'keep-contact': {
+      if (!incoming) return;
+      const note = sheetBody.querySelector('[data-metnote]')?.value.trim().slice(0, 200) || '', i = met.findIndex(m => sameContact(m, incoming));
+      const entry = { ...incoming, note: note || (i >= 0 ? met[i].note : ''), where: i >= 0 ? met[i].where : whereNow(), at: i >= 0 ? met[i].at : nowMs() };
+      if (i >= 0) met[i] = entry; else met.unshift(entry);
+      keepMet(); t.textContent = 'In people you met'; t.className = 'btn line press'; t.setAttribute('aria-pressed', 'true');
+      return toast(i >= 0 ? 'Updated in people you met' : `Added ${incoming.n} to people you met`);
+    }
+    case 'vcf-contact': return incoming && downloadVcf([incoming], incoming.n);
+    case 'vcf-met': return met[+t.dataset.i] && downloadVcf([met[+t.dataset.i]], met[+t.dataset.i].n);
+    case 'vcf-all': return downloadVcf(met, 'CHI 2027 contacts');
+    case 'drop-met': {
+      const [gone] = met.splice(+t.dataset.i, 1); keepMet(); sheetBody.innerHTML = metSheetHTML();
+      (sheetBody.querySelector('[data-act="drop-met"]') || sheetBody.querySelector('#sheet-title')).focus?.();
+      return toast(`Removed ${gone.n}`);
+    }
   }
 });
 scrim.addEventListener('click', closeSheet);
@@ -1674,6 +1916,7 @@ const ready = loadProgramme();
   } else showHome(false);
   if (q0 && chatLog[chatLog.length - 1] !== q0) ask(q0);
   if (q0) window.history.replaceState(null, '', location.pathname);
+  openContactFromHash();
   ready.then(() => abstracts());   // warm the abstracts so the first topic answer is quick
 })();
 </script>

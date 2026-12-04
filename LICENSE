@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This licence covers CHI Kit's own code. Two parts of this repository are
-under their own licences:
-
-- data/: derived from the ACM CHI programme data, © ACM CHI, licensed under
-  CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- vendor/tesseract/: Tesseract.js and its English language data, under the
-  Apache License 2.0 (see vendor/tesseract/LICENSE.md and core/LICENSE).

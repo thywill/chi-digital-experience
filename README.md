@@ -49,7 +49,7 @@ When the CHI 2027 feed goes live in April 2027, download it to `data/chi2027/lat
 
 ## Licence and privacy
 
-CHI Kit's code is under the MIT License (see `LICENSE`).
+CHI Kit's code is under the MIT License (see `LICENSE`). Two parts keep their own licences: `data/` (CC BY-NC-SA 4.0, below) and `vendor/tesseract/` (Apache License 2.0).
 
 The text reader is [Tesseract.js](https://github.com/naptha/tesseract.js) 7.0.0 with its English data, included under `vendor/tesseract` (Apache License 2.0). It is loaded only when someone taps "Read text", and runs on the phone.
 

@@ -108,12 +108,33 @@ h1[tabindex="-1"]:focus { outline: none; }
 .hm .credit { max-width: 640px; margin: 18px 0 0; text-align: left; font-size: 9px; line-height: 1.5; }
 @media (max-width: 700px) {
   .welcome.hm { padding-top: 24px; }
-  .hm-top { min-height: max(390px, 48vh); padding: 38px 0 48px; }
+  /* the whole landing fits above the chat box: the heading area takes the space that's left instead of a fixed height */
+  .hm-top { min-height: 0; padding: 16px 0 28px; }
+  .recents .past:nth-of-type(n+7) { display: none; }   /* phones: the three starters and your three latest conversations */
   #home .welcome h1 { font-size: 38px; }
   .cards { display: flex; margin-right: -18px; overflow-x: auto; scrollbar-width: none; }
   .cards::-webkit-scrollbar { display: none; }
   .card { width: 126px; flex: none; }
   .hm .credit { margin-bottom: 2px; }
+}
+/* shorter phones: tighten the landing so it still fits without scrolling */
+@media (max-width: 700px) and (max-height: 760px) {
+  .welcome.hm { padding-top: 12px; }
+  .hm-top { padding: 8px 0 20px; }
+  #home .welcome h1 { font-size: 31px; }
+  #home .welcome .sub { margin-top: 12px; font-size: 14px; }
+  .card { height: 80px; }
+}
+@media (max-width: 700px) and (max-height: 680px) {
+  .welcome.hm { padding: 6px 0 8px; }
+  .hm-top { padding: 4px 0 14px; }
+  #home .welcome h1 { font-size: 28px; }
+  #home .welcome .sub { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+  .hm-h { margin-bottom: 8px; }
+  .recents button { min-height: 34px; padding: 6px 11px; }
+  .cards { margin-top: 8px; }
+  .card { height: 66px; padding: 10px 12px; }
+  .hm .credit { margin-top: 8px; }
 }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 28px; }
 .tag { min-height: 40px; padding: 8px 12px; border: 1px solid var(--surface-line); background: var(--card); transition: background .15s, color .15s; color: var(--text-2); font-size: 14px; display: inline-flex; align-items: center; gap: 8px; text-align: left; }
@@ -422,7 +443,6 @@ b.warn { color: var(--warn); }
   <header class="top" id="top">
     <a class="brand press" href="./" aria-label="CHI Kit, home" data-home><span data-logo></span></a>
     <div class="top-actions">
-      <button class="icon-btn press" data-act="new" aria-label="New chat" title="New chat" hidden data-newbtn></button>
       <button class="icon-btn ink press" data-act="menu" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menubtn></button>
     </div>
   </header>
@@ -1617,7 +1637,6 @@ function showHome(push = true, focus = false) {
   view = 'home'; welcome(); log.hidden = true; home.hidden = false; fold(false);
   document.title = 'CHI Kit'; document.getElementById('chat-h').hidden = true;
   if (focus) document.getElementById('home-h')?.focus({ preventScroll: true });
-  document.querySelector('[data-newbtn]').hidden = !chatLog.length;
   thread.scrollTop = 0;
   if (push && location.hash) history.pushState(null, '', location.pathname + location.search);
 }
@@ -1626,7 +1645,6 @@ function showChat(push = true, where = 'keep', focus = false) {
   const was = view; view = 'chat'; home.hidden = true; log.hidden = false;
   document.title = 'Conversation · CHI Kit'; const ch = document.getElementById('chat-h'); ch.hidden = false;
   if (focus) ch.focus({ preventScroll: true });
-  document.querySelector('[data-newbtn]').hidden = false;
   if (where === 'keep' && was === 'home') thread.scrollTop = chatY ?? thread.scrollHeight;
   if (push && location.hash !== '#chat') history.pushState(null, '', '#chat');
 }
@@ -1678,7 +1696,6 @@ async function ask(text, { animate = true, record = true, again = false } = {}) 
   if (record) { chatLog.push(text); keepHistory(); }   // before showChat, which falls back to home when there's nothing to show
   if (view !== 'chat' && record) showChat(true, 'none');
   fold(false);
-  document.querySelector('[data-newbtn]').hidden = false;
   closeTray();
   const u = document.createElement('div'); u.className = 'msg user' + (animate ? ' enter' : ''); u.dataset.qn = normQ(text);
   log.querySelectorAll('.recall-note').forEach(x => x.remove()); u.innerHTML = `<h2 class="q"><span class="sr-only">You asked: </span>${esc(text)}</h2>`;
@@ -2362,7 +2379,6 @@ document.querySelector('[data-logo]').innerHTML = markSVG('logo');
 document.querySelector('[data-home]').addEventListener('click', e => { e.preventDefault(); closeMenu(); closeSheet(); showHome(true, true); });
 document.querySelector('[data-menu-logo]').innerHTML = markSVG('logo');
 document.querySelector('[data-menubtn]').innerHTML = ic.menu(22);
-document.querySelector('[data-newbtn]').innerHTML = ic.edit(20);
 document.querySelector('[data-plus]').innerHTML = ic.plus(18) + 'Suggestions';
 document.querySelector('[data-send]').innerHTML = ic.up(18);
 document.querySelectorAll('[data-x]').forEach(b => b.innerHTML = ic.x(22));

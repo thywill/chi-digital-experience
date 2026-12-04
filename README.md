@@ -1,6 +1,6 @@
-# CHI Bridge
+# CHI Kit
 
-Your way into, through and out of CHI 2027. CHI Bridge is a mobile-first web app for the CHI 2027 Digital Experience Competition: one chat that answers anything about the conference, from what CHI is and where it happens to who is presenting on a topic, when and in which room, and what you've saved.
+Your way into, through and out of CHI 2027. CHI Kit is a mobile-first web app for the CHI 2027 Digital Experience Competition: one chat that answers anything about the conference, from what CHI is and where it happens to who is presenting on a topic, when and in which room, and what you've saved.
 
 It runs entirely in the browser. There is no server, no login and no AI model: questions are understood and answered on the device, from the official programme data. Your plan and your questions never leave your phone.
 
@@ -47,4 +47,4 @@ When the CHI 2027 feed goes live in April 2027, download it to `data/chi2027/lat
 
 Programme data © ACM CHI, licensed under CC BY-NC-SA 4.0. The credit line is shown on the start screen and in the menu. The files under `data/` are derived from that data and carry the same licence.
 
-CHI Bridge collects nothing. Your plan and your conversations (the current one and up to eight past ones) are kept in the browser's localStorage, on your device only. "Clear conversation history" in the menu removes them.
+CHI Kit collects nothing. Your plan and your conversations (the current one and up to eight past ones) are kept in the browser's localStorage, on your device only. "Clear conversation history" in the menu removes them.

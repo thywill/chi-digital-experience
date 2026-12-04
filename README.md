@@ -1,6 +1,8 @@
-# CHI '27 Companion: prototype
+# CHI Bridge
 
-A mobile-first web prototype for the CHI 2027 Digital Experience Competition, built from the Figma file "CHI Web — v2". It runs on the official programme data.
+Your way into, through and out of CHI 2027. CHI Bridge is a mobile-first web app for the CHI 2027 Digital Experience Competition: one chat that answers anything about the conference, from what CHI is and where it happens to who is presenting on a topic, when and in which room, and what you've saved.
+
+It runs entirely in the browser. There is no server, no login and no AI model: questions are understood and answered on the device, from the official programme data. Your plan and your questions never leave your phone.
 
 ## Run it
 
@@ -10,32 +12,39 @@ It loads JSON, so open it through a local server, not as a file:
 python3 -m http.server 4827
 ```
 
-Then open http://localhost:4827 for the front page (`index.html`, the bridge). The companion app is at http://localhost:4827/app.html. On a desktop the app also shows a "Prototype controls" panel. It switches the conference phase (Before / During / After) and the data source (real CHI 2026 or the stress-test sandbox), and it can simulate a live programme update.
+Then open http://localhost:4827.
+
+## What it can answer
+
+- **The conference:** what CHI is, where and when, registration, code of conduct, chairs, size of the program.
+- **Topics:** "Creativity and AI", "accessibility talks on Tuesday", "AI for older adults", with filters and "show more".
+- **Questions by kind:** who is presenting on X, which universities or countries work on X, when and where the X sessions are, how many papers on X.
+- **People:** "Who is Pedro Lopes?" opens a profile: affiliation, topics, where to find them day by day, sessions they chair, co-authors.
+- **Places and types:** "papers from MIT", "who from Germany works on robots", "workshops", "what's on Wednesday".
+- **People to meet:** "Who should I meet if I work on haptics?", "people to meet in accessibility on Tuesday", or just "Meet people", which reads your plan to work out what you care about. Each person comes with why (how much of their work is on the topic, awards, sessions they chair), when and where to catch them, and a tap to add their talks to your plan. Co-authors of exactly the same work are shown once, so one paper can't fill the list.
+- **Planning:** "Plan my Tuesday around accessibility and AI" drafts a day (or the week) from the best-matching session in each time slot, with no clashes and around what you've already saved. Save it in one tap.
+- **Now and next:** during CHI, "What's on now?" says where you should be, what's next in your plan and how long you have, and what's happening now or starting next, ranked by what your plan is about. Before CHI it counts down and offers a preview of any moment, e.g. "Preview Tuesday at 10:45" (and "Stop previewing").
+- **Your plan:** "what have I saved", "my plan for Tuesday", "saved workshops". Saving is the bookmark on any item. If something you save overlaps your plan, you're told straight away and can keep one, keep both, or move it to another time it runs. The plan marks clashes, free time and moves to another part of the venue.
 
 ## Data
 
-Source: https://chidigitalexperience.org/programme-data/. Raw feeds live in `data/<edition>/latest.json`. The app loads a slim version that this script builds:
+Source: https://chidigitalexperience.org/programme-data/. Raw feeds live in `data/<edition>/latest.json`. Two build steps turn them into what the app loads:
 
 ```bash
 python3 -I tools/build_app_data.py data/chi2026/latest.json data/app/chi2026
-python3 -I tools/build_app_data.py data/sandbox/latest.json data/app/sandbox
+python3 -I tools/build_chat_index.py data/app/chi2026 data/chi2026/latest.json
 ```
 
-When the CHI 2027 feed goes live in April 2027, download it to `data/chi2027/latest.json` and run the same command with `data/app/chi2027`. Then add it as a source in `app.html`.
+(Same for `data/sandbox/latest.json` → `data/app/sandbox`.)
 
-What the build step does:
-- Splits the data into `programme.json` (~1.3 MB, used for lists) and `abstracts.json` (~3 MB, loaded only when someone opens an item).
-- Strips LaTeX that authors pasted into titles and abstracts (`\emph{}`, ``` ``quotes'' ```, `$x^2$`).
-- Puts each content type on a side of the bridge by how people take part: Workshops, Panels, Meet-ups, Demos, Mentoring, Global Plaza and Events ("meet and make") go to Community; Papers, Journals, Posters, Keynotes and the rest ("listen and learn") go to Research.
-- Turns events (which carry their own times) into schedulable items, and drops the remote "Video Presentations" containers.
-- Matches Research items to Community items by TF-IDF over titles and abstracts. The feed's `keywords`/`tags` fields are almost empty (9 of 2,782 items), so they can't be used.
+- `programme.json` (~1.3 MB): items, sessions, rooms, people and institutions. LaTeX that authors pasted into titles is stripped, and times come from each session's time slot, in the conference's time zone.
+- `abstracts.json` (~3 MB): loaded when it's first needed.
+- `knowledge.json` (~750 KB): which items are really about each of 28 topics (an item counts when the topic is in its title or session name, or comes up at least twice in its abstract), the words people use for each topic, and each person's affiliations and the sessions they chair. The feed has no bios, photos or profile links.
 
-Things the app handles:
-- **Times** are shown in the conference's time zone (`conference.timeZoneName`), never the phone's.
-- **Paper times** come from the session's time slot. There is no per-paper time in the feed.
-- **Repeats:** posters, demos and workshops can appear in several sessions, and every occurrence is listed.
-- **Live updates:** see `LIVE_FEED` / `pollFeed()` in `app.html`. The app polls `version.json` at most once a minute and fetches the immutable revision file only when `revision` changes. The feed has no "cancelled" flag, so an item that disappears is treated as removed.
+When the CHI 2027 feed goes live in April 2027, download it to `data/chi2027/latest.json` and run both commands with `data/app/chi2027`.
 
 ## Licence and privacy
 
-Programme data © ACM CHI, licensed under CC BY-NC-SA 4.0. The credit line is shown in the app footer. The app collects nothing: plans, check-ins and notes stay in the browser's localStorage.
+Programme data © ACM CHI, licensed under CC BY-NC-SA 4.0. The credit line is shown on the start screen and in the menu. The files under `data/` are derived from that data and carry the same licence.
+
+CHI Bridge collects nothing. Your plan and your conversations (the current one and up to eight past ones) are kept in the browser's localStorage, on your device only. "Clear conversation history" in the menu removes them.

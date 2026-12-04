@@ -91,7 +91,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .recents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .recents button { min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--surface-line); background: var(--card); color: var(--text-2); font-size: 12px; text-align: left;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s, color .15s; }
-.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 12px; }
+.cards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 12px; }
 .card { display: flex; min-width: 0; height: 92px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 13px; border: 1px solid var(--surface-line);
   background: var(--card); color: var(--text-2); font-size: 11px; text-align: left; transition: background .15s, color .15s; }
 .card span { white-space: nowrap; }
@@ -327,6 +327,62 @@ b.warn { color: var(--warn); }
 .btn.ghost { color: var(--text-2); }
 .btn.ghost:hover { color: var(--text); }
 
+/* notes */
+.note-text { display: block; width: 100%; min-height: 132px; margin-top: 14px; padding: 12px 14px; font: inherit; font-size: 16px; line-height: 1.5; color: var(--text); background: #181817; border: 1px solid var(--surface-line); resize: vertical; }
+.note-text:hover { border-color: var(--surface-line-hover); }
+.note-text:focus { border-color: var(--text-3); }
+.note-text::placeholder { color: var(--text-3); }
+.note-for { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 4px 8px 12px; border: 1px solid var(--surface-line); background: #181817; font-size: 14px; }
+.note-for > span { display: flex; flex-direction: column; min-width: 0; }
+.note-for small { color: var(--text-3); font-size: 12px; }
+.note-session { display: block; font-size: 13px; color: var(--text-2); }
+.note-session small { color: var(--text-3); font-size: 12px; }
+.note-session select { display: block; width: 100%; min-height: 46px; margin-top: 6px; padding: 10px 36px 10px 12px; font: inherit; font-size: 16px; color: var(--text); background: #181817 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a19b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid var(--surface-line); border-radius: 0; appearance: none; text-overflow: ellipsis; }
+.note-session select:hover { border-color: var(--surface-line-hover); }
+.note-session select:focus { border-color: var(--text-3); }
+.note-photos { display: flex; flex-direction: column; gap: 18px; margin-top: 16px; }
+.np { margin: 0; }
+.np img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; background: #000; border: 1px solid var(--surface-line); }
+.np .row { display: flex; gap: 8px; margin-top: 8px; }
+.np .btn svg { margin-right: -2px; }
+.np-status { margin: 10px 0 0; font-size: 14px; color: var(--text-2); }
+.np-read { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--surface-line); background: #181817; }
+.np-text { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #d4d4cf; white-space: pre-wrap; max-height: 180px; overflow: auto; }
+.np-match { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.np-match > button:first-child { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; font-size: 14px; }
+.np-match b { font-weight: 500; }
+.np-match small { color: var(--text-3); font-size: 12px; }
+.np-match .btn { flex: none; }
+.note-acts .btn { flex: 1; }
+.err { margin: 8px 0 0; font-size: 13px; color: var(--warn); }
+.notelist { margin-top: 14px; }
+.msg.bot:not(:last-child) .go-home { display: none; }
+.follow .go-home svg { color: var(--text-3); }
+.feed { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.post { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--surface-line); background: var(--card); color: var(--text); text-decoration: none; }
+.sheet .post { background: #181817; }
+.post:hover { border-color: var(--surface-line-hover); background: var(--surface-hover); }
+.post-h { display: flex; align-items: center; gap: 10px; }
+.post-h i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; background: #232321; color: var(--text-2); font-style: normal; font-size: 13px; font-weight: 600; }
+.post-h > span { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; }
+.post-h b { font-weight: 600; }
+.post-h small { color: var(--text-3); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-h em { flex: none; font-style: normal; font-size: 11px; color: var(--text-2); border: 1px solid var(--surface-line); padding: 2px 6px; }
+.post-t { font-size: 15px; line-height: 1.5; color: #d4d4cf; }
+.post-t b { color: var(--text); font-weight: 500; }
+.post-open { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-3); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.recap-stats { grid-template-columns: repeat(3, 1fr); }
+.recap-stats div:last-child:nth-child(3n+1) { grid-column: span 3; }
+.recap-stats div:last-child:nth-child(3n+2) { grid-column: span 2; }
+@media (max-width: 420px) { .recap-stats { grid-template-columns: repeat(2, 1fr); } .recap-stats div:last-child { grid-column: auto; } .recap-stats div:last-child:nth-child(odd) { grid-column: span 2; } }
+.note-row { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.note-row img, .note-row i { flex: none; width: 56px; height: 56px; object-fit: cover; display: grid; place-items: center; background: #181817; border: 1px solid var(--surface-line); color: var(--text-3); }
+.note-row > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
+.note-row b { font-weight: 600; font-size: 15px; }
+.note-row span span { color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.note-row small { color: var(--text-3); font-size: 12px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
@@ -397,6 +453,7 @@ const ic = {
   groups: s => I('<path d="M3 5h12v8H8l-5 4zM9 16v1h7l5 4V9h-3"/>', s),
   pin: s => I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><path d="M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>', s),
   qr: s => I('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z"/>', s),
+  home: s => I('<path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>', s),
   history: s => I('<path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5M12 7.5V12l3 2"/>', s),
   chat: s => I('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/>', s),
   edit: s => I('<path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/>', s),
@@ -700,10 +757,16 @@ function nowReading(q) {
 }
 const CARD_RE = /\b(?:my (?:contact )?(?:card|details|qr(?: code)?)|(?:contact|business) card|share (?:my )?(?:contacts?|details|card|info)|exchange (?:contacts|details)|qr code)\b/i;
 const MET_RE = /\b(?:people (?:i(?:'ve|’ve| have)? )?met|who (?:did|have) i met|my contacts|contacts i(?:'ve|’ve| have)? (?:saved|met))\b/i;
+const FEED_RE = /\b(?:what (?:are |is )?(?:people|everyone|folks) (?:saying|posting|talking about)|social(?: media)?|feed|buzz|posts? about chi|chi on (?:bluesky|mastodon|twitter|x|linkedin|reddit))\b|#chi ?20\d\d/i;
+const RECAP_RE = /\b(?:recap|chi in numbers|after chi|how was my chi|my chi(?: 2027)?(?: so far| in numbers)?\s*[?.!]*$)/i;
+const NOTE_RE = /^\s*(?:(?:show |see |open )?my notes|notes|(?:take|make|add|write|new) (?:a )?notes?|note taker|read (?:a )?(?:poster|slide))\s*[?.!]*\s*$/i;
 function understand(raw) {
   const q = raw.trim();
   if (CARD_RE.test(q)) return { kind: 'card' };
   if (MET_RE.test(q)) return { kind: 'met' };
+  if (NOTE_RE.test(q)) return { kind: 'notes' };
+  if (RECAP_RE.test(q)) return { kind: 'recap' };
+  if (FEED_RE.test(q)) return { kind: 'feed' };
   if (NOW_RE.test(q) || PREVIEW_RE.test(q) || /\bstop preview/i.test(q)) return nowReading(q);
   if (MEET_RE.test(q)) return meetReading(q);
   if (BUILD_RE.test(q)) return buildReading(q);
@@ -1186,6 +1249,11 @@ const A = {
     return { html, follow };
   },
   smart: u => smartAnswer(u),
+  recap: () => recapAnswer(),
+  feed: () => ({ html: say('Here’s what people are posting about CHI 2027.') +
+      `<div class="feed">${FEED_DEMO.slice(0, 3).map(postHTML).join('')}</div><div class="actions"><button class="btn solid press" data-act="feed">See all posts</button></div>`, follow: ['My contact card', 'Meet people'] }),
+  notes: () => ({ html: say(notesCache.length ? `You have ${plural(notesCache.length, 'note')} on this phone.` : 'Take notes as you go: type them, tap the mic on your keyboard to speak, or snap a poster or slide and I’ll read it and find the paper.') +
+      `<div class="actions"><button class="btn solid press" data-act="new-note">${ic.plus(18)}New note</button>${notesCache.length ? '<button class="btn line press" data-act="notes">See your notes</button>' : ''}</div>`, follow: ['What’s on now?', 'My plan'] }),
   card: () => ({ html: say(myCard.n ? 'Here’s your contact card. Show the code and people scan it with their phone camera. They don’t need CHI Kit.'
       : 'Make a contact card and anyone at CHI can scan it with their phone camera to get your details. They don’t need CHI Kit, and your card stays on your phone.') +
       `<div class="actions"><button class="btn solid press" data-act="card">${myCard.n ? 'Show my code' : 'Make my card'}</button></div>`, follow: ['People I met', 'Meet people'] }),
@@ -1254,6 +1322,46 @@ function buildPlan(u) {
 function planTopics(n) {
   const ids = new Set(bag());
   return KN.topics.map(t => ({ t, n: t.items.filter(([id, s]) => s >= 20 && ids.has(id)).length })).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, n).map(x => x.t);
+}
+
+/* ---------- Your CHI recap: the plan, notes and people from this phone, in numbers and in full ---------- */
+const CONF_END = CONF.startsAt + 4 * 86400000 + 10 * 3600000;   // Friday evening in Pittsburgh
+function recapData() {
+  const saved = bag().map(x => IT[x]).filter(Boolean).sort(byFirst);
+  const slots = new Map(saved.map(it => slotOf(it)).filter(Boolean).map(s => [s.id, s]));
+  return { saved, slots, photos: notesCache.reduce((n, x) => n + (x.photos?.length || 0), 0),
+    countries: new Set(saved.flatMap(i => i.a.map(a => P.insts[a[1]]?.[1]).filter(Boolean))),
+    days: new Set([...slots.values()].filter(s => s.start).map(s => dayKey(s.start))), topics: planTopics(3).map(t => t.label) };
+}
+function recapAnswer() {
+  const R = recapData(), after = nowMs() > CONF_END;
+  if (!R.saved.length && !notesCache.length && !met.length)
+    return { html: say('Your recap fills up as you go. Save talks to your plan, take notes and swap contact cards, then ask me for your recap. After CHI it brings everything together, ready to take home.'),
+      follow: ['Plan my day', 'Take a note', 'My contact card'] };
+  const tiles = [[R.slots.size, 'session', 'sessions'], [R.saved.length, 'paper or talk', 'papers and talks'], [notesCache.length, 'note', 'notes'], [R.photos, 'photo', 'photos'], [met.length, 'person met', 'people met'], [R.countries.size, 'country', 'countries']].filter(t => t[0]);
+  const intro = (after ? 'Here’s your CHI 2027.' : 'Here’s your CHI so far.') + (R.topics.length ? ` You were mostly into <b>${listWords(R.topics.map(esc))}</b>.` : '');
+  let html = say(intro) + `<div class="stats recap-stats">${tiles.map(([n, one, many]) => `<div><b class="num">${n.toLocaleString()}</b><span>${n === 1 ? one : many}</span></div>`).join('')}</div>`;
+  if (notesCache.length) {
+    html += h3('Your notes', notesCache.length > 4 ? `latest 4 of ${notesCache.length}` : '') + `<div class="notelist">${notesCache.slice(0, 4).map(n => { const f = noteFor(n);
+      return `<button class="note-row press" data-act="open-note" data-id="${n.id}"><i aria-hidden="true">${n.photos?.length ? camIcon(18) : ic.edit(18)}</i><span><b>${esc(f ? short(f.t) : 'Note')}</b>${n.text ? `<span>${esc(n.text.slice(0, 120))}</span>` : ''}<small>${noteWhen(n.at)}${n.photos?.length ? ' · ' + plural(n.photos.length, 'photo') : ''}</small></span></button>`; }).join('')}</div>`
+      + `<div class="actions"><button class="btn line press" data-act="notes">All your notes</button></div>`;
+  }
+  if (met.length) {
+    html += h3('People to follow up with', met.length > 4 ? `4 of ${met.length}` : '') + `<div class="metlist">${met.slice(0, 4).map(m => `<div class="met"><b translate="no">${esc(m.n)}</b>${m.r ? `<span>${esc(m.r)}</span>` : ''}<small>Met ${metDay(m.at)}${m.where ? ' · ' + esc(m.where) : ''}</small>${m.note ? `<p>${esc(m.note)}</p>` : ''}<div class="links">${contactLinks(m).join('')}</div></div>`).join('')}</div>`
+      + `<div class="actions"><button class="btn line press" data-act="met">Everyone you met</button><button class="btn line press" data-act="vcf-all">Save all to contacts</button></div>`;
+  }
+  if (R.saved.length) html += h3('Papers to read', R.saved.length > 5 ? `5 of ${R.saved.length}` : '') + listHTML(R.saved.slice(0, 5));
+  html += `<div class="actions"><button class="btn solid press" data-act="share-recap">Share or copy my recap</button></div><p class="hint">Everything here is on this phone only. Sharing sends a plain-text copy wherever you choose.</p>`;
+  return { html, follow: R.saved.length ? ['My plan', 'Meet people'] : ['Plan my day', 'Meet people'] };
+}
+function recapText() {
+  const R = recapData(), L = [`My CHI 2027 (CHI Kit)`, ''];
+  L.push([plural(R.slots.size, 'session'), plural(R.saved.length, 'paper or talk', 'papers and talks'), plural(notesCache.length, 'note'), plural(met.length, 'person met', 'people met')].filter(x => !/^0 /.test(x)).join(' · '));
+  if (R.topics.length) L.push('Mostly: ' + R.topics.join(', '));
+  if (notesCache.length) { L.push('', 'NOTES'); notesCache.slice().reverse().forEach(n => { const f = noteFor(n); L.push('', `— ${f ? f.t : 'Note'} (${noteWhen(n.at)})`); if (n.text) L.push(n.text); if (n.photos?.length) L.push(`[${plural(n.photos.length, 'photo')} on my phone]`); }); }
+  if (R.saved.length) { L.push('', 'PAPERS TO READ'); R.saved.forEach(it => L.push(`— ${it.title}. ${it.a.slice(0, 3).map(a => P.people[a[0]]).join(', ')}${it.a.length > 3 ? ' et al.' : ''}${it.doi ? '. ' + it.doi : ''}`)); }
+  if (met.length) { L.push('', 'PEOPLE I MET'); met.forEach(m => L.push(`— ${[m.n, m.r, safeEmail(m.e), safeUrl(m.w), safeUrl(m.s)].filter(Boolean).join(' · ')}${m.note ? '\n  ' + m.note : ''}`)); }
+  return L.join('\n');
 }
 
 /* ---------- Now and next: during CHI, what you should be at and what's worth a look. Before CHI, a preview of any moment. ---------- */
@@ -1403,15 +1511,16 @@ function archiveCurrent() { if (chatLog.length) { convos.unshift({ qs: chatLog.s
 
 const SUGGEST = [
   ['What is CHI?', 'var(--accent)'], ['Where is CHI?', 'var(--accent)'], ['Creativity and AI', 'var(--research)'], ['My first CHI', 'var(--community)'],
-  ['Accessibility', 'var(--research)'], ['Plan my day', 'var(--accent)'], ['Meet people', 'var(--community)'], ['My contact card', 'var(--community)'], ['Award winners', '#c8960c'], ['How do I register?', 'var(--accent)'], ['What’s on now?', 'var(--accent)'],
+  ['Accessibility', 'var(--research)'], ['Plan my day', 'var(--accent)'], ['Meet people', 'var(--community)'], ['My contact card', 'var(--community)'], ['Take a note', 'var(--accent)'], ['My CHI recap', 'var(--accent)'], ['What are people saying?', 'var(--community)'], ['Award winners', '#c8960c'], ['How do I register?', 'var(--accent)'], ['What’s on now?', 'var(--accent)'],
 ];
 const tagHTML = ([t, c]) => `<button class="tag press" data-ask="${esc(t)}" style="--c:${c}"><i></i>${esc(t)}</button>`;
 /* ---------- Home and chat: two views. The logo goes home; home links back into the conversation. ---------- */
 const home = document.getElementById('home');
 // Home: the question up top; down by the chat box, your recent conversations and the main places to go
 function homeCards() {
-  return [[ic.pin, 'About CHI 2027', 'What is CHI?'], [ic.doc, 'Research', 'What’s in Research?'], [ic.people, 'Community', 'What’s in Community?'],
-    [ic.clock, 'Keynotes', 'Keynotes'], [ic.qr, 'Contact card', '', 'card'], [ic.cal, 'Your plan', 'My plan']];   // Award winners is already in Try asking
+  // Keynotes and Award winners are a question away (and in Try asking); the tools you use at CHI come first
+  return [[ic.pin, 'About CHI 2027', 'What is CHI?'], [ic.qr, 'Contact card', '', 'card'], [ic.edit, 'Notes', '', 'notes'], [ic.chat, 'Social feed', '', 'feed'],
+    [ic.cal, 'Your plan', 'My plan'], [ic.doc, 'Research', 'What’s in Research?'], [ic.people, 'Community', 'What’s in Community?']];
 }
 // a conversation is named after its most recent question about something specific (a topic or a person), else its last question
 const convoTitle = qs => [...qs].reverse().find(q => findTopics(q).topics.length || findPerson(q)) || qs[qs.length - 1];
@@ -1464,12 +1573,15 @@ function showChat(push = true, where = 'keep', focus = false) {
 window.addEventListener('popstate', () => (location.hash === '#chat' && chatLog.length ? showChat(false, 'keep', true) : showHome(false, true)));
 
 function botHTML(ans) {
-  return `<div class="who"><i></i>CHI Kit</div>${ans.html}${ans.follow?.length ? `<div class="follow">${ans.follow.map(f => (f = f[0].toUpperCase() + f.slice(1), `<button class="press" data-ask="${esc(f)}">${ic.arrow(16)}${esc(f)}</button>`)).join('')}</div>` : ''}`;
+  // the last answer also offers a way back to the start screen
+  const home = `<button class="press go-home" data-act="go-home">${ic.home(16)}Back to home</button>`;
+  return `<div class="who"><i></i>CHI Kit</div>${ans.html}<div class="follow">${(ans.follow || []).map(f => (f = f[0].toUpperCase() + f.slice(1), `<button class="press" data-ask="${esc(f)}">${ic.arrow(16)}${esc(f)}</button>`)).join('')}${home}</div>`;
 }
 async function reply(text) {
   await ready;
   const u = understand(text);
   if (u.kind === 'topic' || u.kind === 'person' || u.kind === 'smart') await abstracts();
+  if (u.kind === 'recap' || u.kind === 'notes') await loadNotes();
   const fn = A[u.kind] || A.none;
   try { return u.kind === 'keynote' ? fn(u.day) : fn(u); } catch (e) { console.error(e); return A.none(); }
 }
@@ -1535,7 +1647,7 @@ function itemSheetHTML(it) {
   const authors = it.a.map(([pid, ii]) => `<button class="press" data-person="${pid}"><span><b>${esc(P.people[pid])}</b>${P.insts[ii] ? `<span> · ${esc(P.insts[ii][0])}${P.insts[ii][1] ? ', ' + esc(P.insts[ii][1].replace('Korea, Republic of', 'South Korea')) : ''}</span>` : ''}</span>${ic.chev(16)}</button>`);
   return `<h2 id="sheet-title">${esc(it.title)}</h2>
     ${it.award ? `<span class="badge award">${it.award === 'BEST_PAPER' ? 'Best paper award' : 'Honourable mention'}</span>` : ''}
-    <div class="actions"><button class="btn ${saved ? 'line' : 'solid'} press" data-save-btn="${it.id}" aria-pressed="${saved}">${saved ? 'Saved to your plan' : 'Save to your plan'}</button>
+    <div class="actions"><button class="btn ${saved ? 'line' : 'solid'} press" data-save-btn="${it.id}" aria-pressed="${saved}">${saved ? 'Saved to your plan' : 'Save to your plan'}</button><button class="btn line press" data-act="note-item" data-id="${it.id}">${ic.edit(16)}Note</button>
       ${it.doi ? `<a class="btn line press" href="${esc(it.doi)}" target="_blank" rel="noopener">ACM DL ${ic.ext(16)}<span class="sr-only"> (opens in a new tab)</span></a>` : ''}</div>
     <div class="blk"><div class="blk-h">${it.occ.length > 1 ? `When · ${it.occ.length} times` : 'When'}</div>
       ${it.occ.length ? it.occ.map(o => `<button class="occ press" data-session="${o.id}"><span><span class="num">${o.start ? `${fmtDayName(o.start)} · ${fmtTime(o.start)}–${fmtTime(o.end)}` : 'Time to be confirmed'}</span><br><span class="r">${esc(roomName(o))}${o.name !== it.title ? ' · ' + esc(o.name) : ''}</span></span>${ic.chev(16)}</button>`).join('') : '<p class="hint">Not scheduled yet.</p>'}</div>
@@ -1547,6 +1659,7 @@ function sessionSheetHTML(s) {
   const ty = P.types[s.type], items = s.items.map(i => IT[i]).filter(Boolean);
   return `<h2 id="sheet-title">${esc(s.name)}</h2>
     <p class="hint num" style="margin:0">${s.start ? `${fmtDayName(s.start)} · ${fmtTime(s.start)}–${fmtTime(s.end)}` : 'Time to be confirmed'} · ${esc(roomName(s))}</p>
+    <div class="actions"><button class="btn line press" data-act="note-session" data-id="${s.id}">${ic.edit(16)}Take a note</button></div>
     ${s.chairs?.length ? `<p class="hint">Chair${s.chairs.length > 1 ? 's' : ''}: ${esc(s.chairs.join(', '))}</p>` : ''}
     <div class="blk"><div class="blk-h">${plural(items.length, 'item')} in this session</div>${listHTML(items.slice(0, 60))}</div>`;
 }
@@ -1556,11 +1669,11 @@ function openSheet(kind, id, trigger, back) {
   if (isNew) { sheetReturn = trigger; sheetHist = []; }
   else if (!back && sheetCur) sheetHist.push(sheetCur);
   sheetCur = { kind, id: +id };
-  const x = kind === 'item' ? IT[id] : kind === 'session' ? SE[id] : null, OWN = { card: 'Contact card', met: 'People you met', contact: 'Contact' };
+  const x = kind === 'item' ? IT[id] : kind === 'session' ? SE[id] : null, OWN = { card: 'Contact card', met: 'People you met', contact: 'Contact', note: 'Note', notes: 'Your notes', feed: 'Social feed' };
   document.querySelector('[data-sheet-back]').hidden = !sheetHist.length;
   document.querySelector('[data-sheet-k]').innerHTML = kind === 'item' ? `<span style="color:${TRACK[x.track].accent}">${TRACK[x.track].name} · ${esc(typeLabel(typeOf(x).name))}</span>`
     : kind === 'session' ? `<span style="color:${TRACK[x.track].accent}">Session</span>` : `<span style="color:var(--accent)">${OWN[kind] || 'Person'}</span>`;
-  sheetBody.innerHTML = kind === 'item' ? itemSheetHTML(x) : kind === 'session' ? sessionSheetHTML(x) : kind === 'card' ? cardSheetHTML() : kind === 'met' ? metSheetHTML() : kind === 'contact' ? contactSheetHTML(incoming) : profileHTML(id, true);
+  sheetBody.innerHTML = kind === 'item' ? itemSheetHTML(x) : kind === 'session' ? sessionSheetHTML(x) : kind === 'card' ? cardSheetHTML() : kind === 'met' ? metSheetHTML() : kind === 'contact' ? contactSheetHTML(incoming) : kind === 'note' ? (noteDraft ? noteSheetHTML() : notesSheetHTML()) : kind === 'notes' ? notesSheetHTML() : kind === 'feed' ? feedSheetHTML() : profileHTML(id, true);
   sheetBody.scrollTop = 0;
   sheet.inert = false; sheet.classList.add('open'); scrim.classList.add('on'); behind(true);
   if (isNew) setTimeout(() => sheet.querySelector('[data-act="close-sheet"]').focus(), 60);
@@ -1753,13 +1866,266 @@ sheetBody.addEventListener('input', e => { const n = e.target.closest('[data-car
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#c/')) openContactFromHash(); });
 
 /* =========================================================================
+   Notes: typed, dictated with the keyboard's mic, or photographed. Each is filed under a paper or session,
+   and kept in IndexedDB on this device. "Read text" runs Tesseract on the phone (vendor/tesseract)
+   and matches what it read against the programme, so a photo of a poster finds the paper.
+   ========================================================================= */
+let notesDbP = null, notesCache = [], noteDraft = null;
+const notesDb = () => (notesDbP ||= new Promise((res, rej) => {
+  const r = indexedDB.open('chi-notes', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('notes', { keyPath: 'id' });
+  r.onsuccess = () => res(r.result); r.onerror = () => { notesDbP = null; rej(r.error); };
+}));
+const notesTx = async (mode, fn) => { const db = await notesDb(); return new Promise((res, rej) => { const t = db.transaction('notes', mode), req = fn(t.objectStore('notes')); t.oncomplete = () => res(req.result); t.onerror = () => rej(t.error); }); };
+const loadNotes = () => notesTx('readonly', s => s.getAll()).then(a => (notesCache = a.sort((x, y) => y.at - x.at))).catch(() => notesCache);
+const putNote = n => notesTx('readwrite', s => s.put(n));
+const dropNote = id => notesTx('readwrite', s => s.delete(id));
+
+// the session on now in your plan (preview included)
+function nowSlot() {
+  if (!P) return null;
+  const t = nowMs(), it = bag().map(x => IT[x]).filter(Boolean).find(i => { const s = slotOf(i); return s?.start && s.start <= t && t < endOf(s); });
+  return it ? slotOf(it) : null;
+}
+const noteFor = n => n.item && IT[n.item] ? { k: TRACK[IT[n.item].track]?.name || 'Paper', t: IT[n.item].title } : n.session && SE[n.session] ? { k: 'Session', t: SE[n.session].name } : null;
+const noteWhen = at => new Date(at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });   // the phone's own clock: at CHI that's Pittsburgh time
+let noteURLs = [];
+const photoURL = p => { const u = URL.createObjectURL(p.blob); noteURLs.push(u); return u; };
+const freeURLs = () => { noteURLs.forEach(u => URL.revokeObjectURL(u)); noteURLs = []; };
+
+// shrink a photo so dozens fit on the phone; the browser applies the camera's rotation
+async function shrinkPhoto(file, max = 1600) {
+  const url = URL.createObjectURL(file), img = new Image(); img.src = url;
+  try { await img.decode(); } finally { URL.revokeObjectURL(url); }
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return { blob: await new Promise(r => c.toBlob(r, 'image/jpeg', .85)), w: c.width, h: c.height };
+}
+
+// text reader, loaded the first time someone taps "Read text"
+let ocrP = null, ocrTick = null;
+const vend = p => new URL('vendor/tesseract/' + p, location.href).href;
+const ocrWorker = () => (ocrP ||= new Promise((res, rej) => {
+  if (window.Tesseract) return res();
+  const s = document.createElement('script'); s.src = vend('tesseract.min.js'); s.onload = res; s.onerror = rej; document.head.append(s);
+}).then(() => Tesseract.createWorker('eng', 1, { workerPath: vend('worker.min.js'), corePath: vend('core'), langPath: vend('lang'), logger: m => ocrTick?.(m) }))
+  .catch(e => { ocrP = null; throw e; }));
+const cleanRead = t => t.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(l => (l.match(/\p{L}/gu) || []).length >= 3).join('\n').trim();
+
+// what a photo's text points to in the programme: papers by their title words, people by their full name
+const WORD_RE = /\p{L}[\p{L}\p{N}'’-]{2,}/gu;
+let TITLE_WORDS = null;
+function matchRead(text) {
+  const words = new Set((text.toLowerCase().match(WORD_RE) || []).filter(w => !ASK_STOP.has(w)));
+  if (!P || words.size < 2) return { items: [], people: [] };
+  TITLE_WORDS ||= P.items.map(it => [it, [...new Set((it.title.toLowerCase().match(WORD_RE) || []).filter(w => !ASK_STOP.has(w)))]]);
+  const items = [];
+  for (const [it, tw] of TITLE_WORDS) {
+    if (tw.length < 2) continue;
+    let hit = 0; for (const w of tw) if (words.has(w)) hit++;
+    const r = hit / tw.length;
+    if ((hit >= 3 && r >= .6) || (hit >= 2 && r === 1)) items.push([r + hit / 100, it]);
+  }
+  items.sort((a, b) => b[0] - a[0]);
+  const flat = ' ' + text.toLowerCase().replace(/[^\p{L}\s'’-]/gu, ' ').replace(/\s+/g, ' ') + ' ', people = [];
+  for (const [name, ids] of namesIndex()) if (name.length > 6 && flat.includes(' ' + name + ' ')) people.push(ids[0]);
+  return { items: items.slice(0, 3).map(x => x[1]), people: people.slice(0, 4) };
+}
+
+const camIcon = s => I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/>', s);
+const textIcon = s => I('<path d="M4 7V4h16v3M9 20h6M12 4v16"/>', s);
+// sessions around a moment (10 minutes either side), yours first, then those running, then by start
+function sessionsAround(at) {
+  if (!P) return [];
+  const mine = new Set(bag().map(x => IT[x] && slotOf(IT[x])?.id).filter(Boolean)), pad = 10 * 60000;
+  return Object.values(SE).filter(s => s.start && s.start - pad <= at && at < endOf(s) + pad)
+    .map(s => ({ s, mine: mine.has(s.id), on: s.start <= at && at < endOf(s) }))
+    .sort((a, b) => b.mine - a.mine || b.on - a.on || a.s.start - b.s.start || a.s.name.localeCompare(b.s.name));
+}
+// one dropdown, kept to the note's day: what's on that hour first (yours first), then the rest of the day.
+// Before or after CHI there's no such day, so it lists every session by day.
+function noteForHTML(d) {
+  if (d.item && IT[d.item]) { const f = noteFor(d);
+    return `<div class="note-for"><span><small>${esc(f.k)}</small>${esc(short(f.t))}</span><button class="btn sm ghost press" data-act="unlink-note" aria-label="Choose a session instead of this paper">Change</button></div>`; }
+  const mine = new Set(bag().map(x => IT[x] && slotOf(IT[x])?.id).filter(Boolean)), hr = 60 * 60000, at = d.at;
+  const all = Object.values(SE).filter(s => s.start).sort((a, b) => a.start - b.start || a.name.localeCompare(b.name));
+  const today = all.filter(s => dayKey(s.start) === dayKey(at));
+  const opt = (s, withDay) => `<option value="${s.id}"${s.id === d.session ? ' selected' : ''}>${mine.has(s.id) ? '★ ' : ''}${esc(short(s.name))} · ${withDay ? fmtDayName(s.start).slice(0, 3) + ' ' : ''}${fmtTime(s.start)}${s.room != null ? ' · ' + esc(roomName(s)) : ''}</option>`;
+  let groups;
+  if (today.length) {
+    // this hour: running now, or starting within the hour
+    const hour = today.filter(s => s.start <= at + hr && endOf(s) > at).sort((a, b) => mine.has(b.id) - mine.has(a.id) || (b.start <= at) - (a.start <= at) || a.start - b.start);
+    const rest = today.filter(s => !hour.includes(s));
+    groups = [hour.length && [`This hour, from ${fmtTime(at)}`, hour.map(s => opt(s))], rest.length && [`Rest of ${fmtDayName(at)}`, rest.map(s => opt(s))]].filter(Boolean);
+    const cur = SE[d.session];   // a note started from a session on another day keeps it
+    if (cur?.start && !today.includes(cur)) groups.unshift(['Chosen', [opt(cur, true)]]);
+  } else {
+    const days = new Map(); all.forEach(s => { const k = fmtDayName(s.start); (days.get(k) || days.set(k, []).get(k)).push(opt(s)); });
+    groups = [...days];
+  }
+  return `<label class="note-session"><span>Session${d.guessed ? ' <small>· on now in your plan</small>' : mine.size ? ' <small>· ★ in your plan</small>' : ''}</span>
+    <select data-note-session>
+      <option value=""${d.session ? '' : ' selected'}>No session</option>
+      ${groups.map(([label, opts]) => `<optgroup label="${esc(label)}">${opts.join('')}</optgroup>`).join('')}
+    </select></label>`;
+}
+function readHTML(p, i) {
+  if (p.reading) return `<p class="np-status" role="status">${esc(p.reading)}</p>`;
+  if (p.read == null) return '';
+  if (!p.read) return `<p class="np-status">No text found. Try a sharper, straight-on photo.</p>`;
+  const m = p.match || { items: [], people: [] };
+  return `<div class="np-read"><div class="blk-h">Text in this photo</div><p class="np-text">${esc(p.read)}</p>
+    <button class="btn line sm press" data-act="use-text" data-i="${i}">${p.used ? 'Added to your note' : 'Add text to note'}</button>
+    ${m.items.length ? `<div class="blk-h" style="margin-top:14px">This looks like</div>${m.items.map(it => `<div class="np-match"><button class="press" data-open="${it.id}"><b>${esc(it.title)}</b><small>${esc(typeLabel(typeOf(it).name))}${it.a[0] ? ' · ' + esc(P.people[it.a[0][0]]) + (it.a.length > 1 ? ' et al.' : '') : ''}</small></button>
+      <button class="btn sm ${noteDraft.item === it.id ? 'line' : 'solid'} press" data-act="link-item" data-id="${it.id}"${noteDraft.item === it.id ? ' aria-pressed="true"' : ''}>${noteDraft.item === it.id ? 'Filed here' : 'File note here'}</button></div>`).join('')}` : ''}
+    ${m.people.length ? `<div class="blk-h" style="margin-top:14px">People in this photo</div><div class="authors">${m.people.map(pid => `<button class="press" data-person="${pid}"><span><b translate="no">${esc(P.people[pid])}</b></span>${ic.chev(16)}</button>`).join('')}</div>` : ''}
+    ${!m.items.length && !m.people.length ? '<p class="hint">Nothing in the program matches this text.</p>' : ''}</div>`;
+}
+function notePhotosHTML(d) {
+  return d.photos.map((p, i) => `<figure class="np"><img src="${photoURL(p)}" alt="Photo ${i + 1} in this note${p.read ? ': ' + esc(p.read.split('\n')[0].slice(0, 80)) : ''}" width="${p.w}" height="${p.h}">
+    <div class="row"><button class="btn line sm press" data-act="read-photo" data-i="${i}"${p.reading ? ' disabled' : ''}>${textIcon(16)}${p.read == null ? 'Read text' : 'Read again'}</button>
+    <button class="btn sm ghost press" data-act="drop-photo" data-i="${i}" aria-label="Remove photo ${i + 1}">Remove</button></div>${readHTML(p, i)}</figure>`).join('');
+}
+function noteSheetHTML() {
+  const d = noteDraft; freeURLs();
+  return `<h2 id="sheet-title">${d.saved ? 'Your note' : 'New note'}</h2>
+    <div data-note-for>${noteForHTML(d)}</div>
+    <label class="sr-only" for="note-text">Note</label>
+    <textarea id="note-text" class="note-text" data-note-text rows="5" maxlength="5000" placeholder="Type, or tap the mic on your keyboard to speak">${esc(d.text)}</textarea>
+    <div class="note-photos" data-note-photos>${notePhotosHTML(d)}</div>
+    <input type="file" accept="image/*" multiple hidden data-note-photo>
+    <div class="actions note-acts"><button class="btn line press" data-act="add-photo">${camIcon(18)}Add photo</button><button class="btn solid press" data-act="save-note">Save note</button></div>
+    <p class="err" data-note-err hidden role="alert">Write something or add a photo first.</p>
+    ${d.saved ? `<button class="btn sm ghost press" data-act="delete-note" style="margin-top:14px;padding:0">Delete this note</button>` : ''}
+    <p class="hint">Saved only on this phone. Photos are for your own notes. Respect any presenter who asks for no photos.</p>`;
+}
+const redrawNote = part => { const box = sheetBody.querySelector(`[data-note-${part}]`); if (!box || sheetCur?.kind !== 'note') return; if (part === 'photos') { freeURLs(); box.innerHTML = notePhotosHTML(noteDraft); } else box.innerHTML = noteForHTML(noteDraft); };
+function notesSheetHTML() {
+  freeURLs();
+  return `<h2 id="sheet-title">Your notes</h2>
+    <p class="hint">${notesCache.length ? `${plural(notesCache.length, 'note')}, saved only on this phone.` : 'Nothing yet. Type a note, dictate one with your keyboard’s mic, or snap a poster or slide and let CHI Kit read it.'}</p>
+    <div class="actions"><button class="btn solid press" data-act="new-note">${ic.plus(18)}New note</button></div>
+    <div class="notelist">${notesCache.map(n => { const f = noteFor(n), p = n.photos?.[0];
+      return `<button class="note-row press" data-act="open-note" data-id="${n.id}">${p ? `<img src="${photoURL(p)}" alt="" width="56" height="56">` : `<i aria-hidden="true">${ic.edit(18)}</i>`}
+        <span><b>${esc(f ? short(f.t) : 'Note')}</b>${n.text ? `<span>${esc(n.text.slice(0, 120))}</span>` : ''}<small>${noteWhen(n.at)}${n.photos?.length ? ' · ' + plural(n.photos.length, 'photo') : ''}</small></span></button>`; }).join('')}</div>`;
+}
+function openNote(ctx = {}, trigger) {
+  // no paper or session given: file it under the one session of yours on now, else ask (noteForHTML lists what was on)
+  const at = nowMs(), yours = !ctx.item && !ctx.session ? sessionsAround(at).filter(x => x.mine && x.on) : [];
+  noteDraft = { id: Date.now(), at, text: '', photos: [], item: ctx.item || null, session: ctx.session || (yours.length === 1 ? yours[0].s.id : null), guessed: yours.length === 1 };
+  closeMenu(); openSheet('note', 0, trigger || menuBtn, false);
+  setTimeout(() => sheetBody.querySelector('[data-note-text]')?.focus({ preventScroll: true }), 80);
+}
+function editNote(id) {
+  const n = notesCache.find(x => x.id === id); if (!n) return;
+  noteDraft = { ...n, photos: n.photos.map(p => ({ ...p })), saved: true };
+  openSheet('note', 0, null);
+}
+async function openNotes(trigger, replace = false) {
+  await loadNotes(); closeMenu();
+  const open = sheet.classList.contains('open');
+  if (open && sheetCur?.kind === 'notes') { sheetBody.innerHTML = notesSheetHTML(); return; }
+  if (replace && open && sheetHist.at(-1)?.kind === 'notes') sheetHist.pop();
+  openSheet('notes', 0, trigger || menuBtn, replace && open);
+}
+
+async function readPhoto(i) {
+  const d = noteDraft, p = d.photos[i]; if (!p || p.reading) return;
+  p.reading = 'Getting the text reader ready. The first time takes a moment.'; redrawNote('photos'); announce(p.reading);
+  ocrTick = m => { if (p.reading && m.status === 'recognizing text') { const pct = Math.round((m.progress || 0) * 100); p.reading = `Reading the text… ${pct}%`; const el = sheetBody.querySelectorAll('.np')[d.photos.indexOf(p)]?.querySelector('.np-status'); if (el) el.textContent = p.reading; } };
+  try {
+    const w = await ocrWorker(), { data } = await w.recognize(p.blob);
+    p.read = cleanRead(data.text || ''); p.match = matchRead(p.read);
+    if (!d.item && p.match.items.length === 1) d.item = p.match.items[0].id;   // one clear match: file the note there
+    announce(p.read ? `Text read.${p.match.items.length ? ` This looks like ${p.match.items[0].title}.` : ''}` : 'No text found in this photo.');
+  } catch (e) { console.error(e); p.read = undefined; toast('Couldn’t read this photo. Check your connection the first time.'); }
+  p.reading = null; ocrTick = null;
+  if (noteDraft === d) { redrawNote('photos'); redrawNote('for'); }
+}
+sheetBody.addEventListener('input', e => { if (e.target.matches('[data-note-text]') && noteDraft) { noteDraft.text = e.target.value; sheetBody.querySelector('[data-note-err]').hidden = true; } });
+sheetBody.addEventListener('change', async e => {
+  if (e.target.matches('[data-note-session]') && noteDraft) { noteDraft.session = +e.target.value || null; noteDraft.item = null; noteDraft.guessed = false; e.target.closest('label').querySelector('small')?.remove(); return; }
+  if (!e.target.matches('[data-note-photo]') || !noteDraft) return;
+  const d = noteDraft, files = [...e.target.files].slice(0, 10); e.target.value = '';
+  for (const f of files) { try { d.photos.push(await shrinkPhoto(f)); } catch { toast('Couldn’t open that photo'); } }
+  if (noteDraft === d) { sheetBody.querySelector('[data-note-err]').hidden = true; redrawNote('photos'); announce(`${plural(d.photos.length, 'photo')} in this note`); }
+});
+function noteAction(act, t) {
+  const d = noteDraft, i = +t.dataset.i;
+  switch (act) {
+    case 'add-photo': return sheetBody.querySelector('[data-note-photo]').click();
+    case 'read-photo': return readPhoto(i);
+    case 'drop-photo': d.photos.splice(i, 1); redrawNote('photos'); (sheetBody.querySelector('[data-act="add-photo"]')).focus(); return;
+    case 'use-text': { const p = d.photos[i]; if (!p?.read || p.used) return; d.text = (d.text.trim() ? d.text.trim() + '\n\n' : '') + p.read; p.used = true; sheetBody.querySelector('[data-note-text]').value = d.text; redrawNote('photos'); return toast('Text added to your note'); }
+    case 'link-item': d.item = +t.dataset.id; d.session = null; redrawNote('for'); redrawNote('photos'); return toast('Note filed under this paper');
+    case 'unlink-note': d.item = null; d.session = null; d.guessed = false; redrawNote('for'); redrawNote('photos'); sheetBody.querySelector('[data-note-session]')?.focus(); return;
+    case 'save-note': {
+      d.text = sheetBody.querySelector('[data-note-text]').value.trim();
+      if (!d.text && !d.photos.length) { sheetBody.querySelector('[data-note-err]').hidden = false; return sheetBody.querySelector('[data-note-text]').focus(); }
+      const rec = { id: d.id, at: d.at, guessed: d.guessed, edited: Date.now(), text: d.text, item: d.item, session: d.session, photos: d.photos.map(({ blob, w, h, read }) => ({ blob, w, h, read })) };
+      return putNote(rec).then(() => { navigator.storage?.persist?.(); toast(d.saved ? 'Note updated' : 'Note saved'); noteDraft = null; return openNotes(null, true); })
+        .catch(e => { console.error(e); toast('Couldn’t save the note. Is the phone full?'); });
+    }
+    case 'delete-note':
+      if (!confirm('Delete this note and its photos from this phone?')) return;
+      return dropNote(d.id).then(() => { noteDraft = null; toast('Note deleted'); return openNotes(null, true); });
+    case 'new-note': return openNote({}, null);
+    case 'open-note': return editNote(+t.dataset.id);
+  }
+}
+
+/* =========================================================================
+   What people are saying. For now these are made-up demo posts by made-up people (handles end in .example);
+   tapping one opens the platform's home page. The live feed (hashtag search, or picked posts shown
+   as embeds) needs each platform's API and is for after the competition.
+   ========================================================================= */
+const PLATFORMS = {
+  bsky: { name: 'Bluesky', home: 'https://bsky.app', share: t => `https://bsky.app/intent/compose?text=${encodeURIComponent(t)}` },
+  masto: { name: 'Mastodon', home: 'https://hci.social', share: t => `https://hci.social/share?text=${encodeURIComponent(t)}` },
+  linkedin: { name: 'LinkedIn', home: 'https://www.linkedin.com', share: t => `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(t)}` },
+  x: { name: 'X', home: 'https://x.com', share: t => `https://x.com/intent/post?text=${encodeURIComponent(t)}` },
+  reddit: { name: 'Reddit', home: 'https://www.reddit.com', share: t => `https://www.reddit.com/submit?title=${encodeURIComponent(t)}` },
+};
+// platform, name, handle, minutes ago, text. Every name and handle here is invented.
+const FEED_DEMO = [
+  ['bsky', 'Maya R.', '@maya-hci.example', 12, 'Our paper on screen reader access to data visualisations got into #CHI2027! Can’t wait to share it in Pittsburgh 🌉'],
+  ['masto', 'Accessible Futures Lab', '@a11ylab@hci.example', 35, 'Planning an accessibility meet-up at #CHI2027. If you work on assistive tech or disability-led design, come say hi. Details soon.'],
+  ['linkedin', 'Daniel Osei', 'UX Researcher', 58, 'First time going to CHI this year. Any tips on how to pick sessions when there are 20 things on at once? #CHI2027'],
+  ['bsky', 'Priya N.', '@priya-designs.example', 80, 'Love that the #CHI2027 theme is bridges. Pittsburgh has 400+ of them, so expect a lot of bridge puns in the keynotes.'],
+  ['x', 'HCI Student Network', '@hcistudents_example', 110, 'Student volunteers for #CHI2027: applications open soon. It’s the best way to meet people at your first CHI.'],
+  ['masto', 'Lena K.', '@lena@hci.example', 150, 'Reviewing done for #CHI2027. So many good papers on AI and creativity this year. Hard choices for the committee.'],
+  ['reddit', 'r/HCI', 'u/curious_researcher', 200, 'Is CHI worth it as an industry researcher, or is it mostly academics? Going to #CHI2027 and trying to plan.'],
+  ['linkedin', 'Grace Mensah', 'Design Lead', 260, 'Our team will run a workshop on participatory design with older adults at #CHI2027. Looking forward to building bridges between research and practice.'],
+  ['bsky', 'Tom B.', '@tomb.example', 330, 'Packing list for #CHI2027: comfy shoes, a power bank, and a way to swap contact details without fumbling for business cards.'],
+  ['x', 'Sam Lee', '@samlee_example', 420, 'Hot take: the hallway conversations at CHI are worth as much as the talks. Who’s up for coffee in Pittsburgh? #CHI2027'],
+];
+let feedFilter = 'all';
+const agoText = m => m < 60 ? `${m} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`;
+const tagged = t => esc(t).replace(/#(\w+)/g, '<b>#$1</b>');
+const postHTML = ([p, name, handle, mins, text]) => { const P0 = PLATFORMS[p];
+  return `<a class="post press" href="${P0.home}" target="_blank" rel="noopener noreferrer">
+    <span class="post-h"><i aria-hidden="true">${esc(name.replace(/^r\//, '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</i><span><b>${esc(name)}</b><small>${esc(handle)} · ${agoText(mins)}</small></span><em>${P0.name}</em></span>
+    <span class="post-t">${tagged(text)}</span>
+    <span class="post-open">Open ${P0.name} ${ic.ext(14)}<span class="sr-only"> (opens in a new tab)</span></span></a>`; };
+const SHARE_TEXT = 'At #CHI2027 in Pittsburgh. ';
+function feedSheetHTML() {
+  const posts = FEED_DEMO.filter(x => feedFilter === 'all' || x[0] === feedFilter);
+  return `<h2 id="sheet-title">What people are saying</h2>
+    <div class="chips" role="group" aria-label="Show posts from" style="margin-top:4px">${[['all', 'All'], ...Object.entries(PLATFORMS).map(([k, v]) => [k, v.name])].map(([k, l]) => `<button class="chip press" data-act="feed-filter" data-p="${k}" aria-pressed="${feedFilter === k}">${l}</button>`).join('')}</div>
+    <div class="feed" data-feed>${posts.map(postHTML).join('')}</div>
+    <div class="blk"><div class="blk-h">Post about CHI</div><p class="hint" style="margin-top:0">Opens the platform with #CHI2027 ready. You sign in there.</p>
+      <div class="share-row">${Object.values(PLATFORMS).map(v => `<a class="btn line sm press" href="${esc(v.share(SHARE_TEXT))}" target="_blank" rel="noopener noreferrer">${v.name}<span class="sr-only"> (opens in a new tab)</span></a>`).join('')}</div></div>`;
+}
+
+/* =========================================================================
    Menu
    ========================================================================= */
 const menu = document.getElementById('menu'), menuScrim = document.querySelector('[data-menu-scrim]'), menuBtn = document.querySelector('[data-menubtn]');
 const MENU = [
-  ['The conference', [['What is CHI?', 'About CHI 2027'], ['Where is CHI?', 'Where and when'], ['How do I register?', 'Register'], ['Code of conduct', 'Code of conduct']]],
+  ['The conference', [['What is CHI?', 'About CHI 2027'], ['Where is CHI?', 'Where and when'], ['How do I register?', 'Register'], ['Code of conduct', 'Code of conduct'], ['', 'What people are saying', 'Posts about CHI 2027', 'feed']]],
   ['The program', [['What’s in Research?', 'Research', 'Papers, posters and talks'], ['What’s in Community?', 'Community', 'Workshops, panels and meet-ups'], ['Keynotes', 'Keynotes'], ['Award winners', 'Award winners'], ['When is CHI?', 'Day by day']]],
-  ['You', [['My plan', 'Your plan', 'What you’ve saved'], ['', 'Your contact card', 'Share your details with a QR code', 'card'], ['', 'People you met', 'Contacts you’ve saved', 'met'], ['My first CHI', 'First time at CHI?']]],
+  ['You', [['My plan', 'Your plan', 'What you’ve saved'], ['', 'Your contact card', 'Share your details with a QR code', 'card'], ['', 'People you met', 'Contacts you’ve saved', 'met'], ['', 'Your notes', 'Typed and photo notes', 'notes'], ['My CHI recap', 'Your CHI recap', 'In numbers, with notes and people'], ['My first CHI', 'First time at CHI?']]],
 ];
 let menuOpenGrp = null;
 function renderMenu() {
@@ -1863,8 +2229,21 @@ document.addEventListener('click', e => {
       if (!confirm('Clear all your conversations from this device? Your plan stays.')) return;
       convos = []; keepConvos(); chatLog = []; keepHistory(); RES.clear(); log.innerHTML = ''; chatY = null; closeMenu(); showHome(); toast('Conversations cleared'); return;
     case 'chat': showChat(true, 'keep', true); return;
+    case 'go-home': closeTray(); showHome(true, true); return;
     case 'card': case 'met': { cardEditing = false; const from = t.closest('.menu, .sheet') ? menuBtn : t; closeMenu(); openSheet(t.dataset.act, 0, from); return; }
     case 'share-card': if (navigator.share) { navigator.share({ title: `${cleanCard(myCard).n} · CHI 2027`, url: cardLink(myCard) }).catch(() => {}); return; }   // falls through to copy
+    case 'share-recap': { const text = recapText();
+      if (navigator.share) { navigator.share({ title: 'My CHI 2027', text }).catch(() => {}); return; }
+      navigator.clipboard?.writeText(text).then(() => toast('Recap copied'), () => toast('Couldn’t copy the recap')); return; }
+    case 'feed': { const from = t.closest('.menu, .sheet') ? menuBtn : t; closeMenu(); feedFilter = 'all'; openSheet('feed', 0, from); return; }
+    case 'feed-filter': feedFilter = t.dataset.p; sheetBody.querySelectorAll('[data-act="feed-filter"]').forEach(c => c.setAttribute('aria-pressed', c === t));
+      sheetBody.querySelector('[data-feed]').innerHTML = FEED_DEMO.filter(x => feedFilter === 'all' || x[0] === feedFilter).map(postHTML).join(''); return;
+    case 'notes': return openNotes(t.closest('.menu') ? menuBtn : t);
+    case 'note-item': return openNote({ item: +t.dataset.id }, t);
+    case 'note-session': return openNote({ session: +t.dataset.id }, t);
+    case 'add-photo': case 'read-photo': case 'drop-photo': case 'use-text': case 'link-item': case 'unlink-note': case 'save-note': case 'delete-note': case 'new-note': case 'open-note':
+      if ((t.dataset.act === 'new-note' || t.dataset.act === 'open-note') && !sheet.classList.contains('open')) closeMenu();
+      return noteAction(t.dataset.act, t);
     case 'edit-card': return showCard(true);
     case 'cancel-card': return showCard(false);
     case 'copy-card': navigator.clipboard?.writeText(cardLink(myCard)).then(() => toast('Link copied'), () => toast('Couldn’t copy the link')); return;
@@ -1908,6 +2287,7 @@ document.querySelectorAll('[data-x]').forEach(b => b.innerHTML = ic.x(22));
 document.querySelector('[data-sheet-back]').innerHTML = I('<path d="M19 12H5M11 18l-6-6 6-6"/>', 22);
 
 const ready = loadProgramme();
+loadNotes();
 (async () => {
   const q0 = new URLSearchParams(location.search).get('q') || (location.hash.startsWith('#q/') ? decodeURIComponent(location.hash.slice(3)) : '');
   if (chatLog.length) {

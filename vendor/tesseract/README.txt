@@ -1,0 +1,1 @@
+Tesseract.js 7.0.0, tesseract.js-core 7.0.0 (LSTM builds) and English data (4.0.0_best_int, @tesseract.js-data/eng 1.0.0), from npm. Apache License 2.0. Used on the phone to read text in note photos; nothing is sent anywhere.

@@ -88,8 +88,9 @@ h1[tabindex="-1"]:focus { outline: none; }
 /* ---------- home: sizes and spacing exactly as in the Figma file (RefineWebUI) ---------- */
 #home:not([hidden]) { min-height: 100%; display: flex; flex-direction: column; }
 #home .kick { display: none; }
-.welcome.hm { flex: 1; justify-content: space-between; padding: 48px 0 18px; }
-.hm-top { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: max(390px, 44vh); padding: 38px 0 58px; }
+/* heading, starters and cards stay together as one block, a little above the middle of the space over the chat box */
+.welcome.hm { flex: 1; justify-content: center; padding: 32px 0 max(18px, 7vh); }
+.hm-top { display: flex; flex-direction: column; padding: 0 0 48px; }
 #home .welcome h1 { max-width: 650px; text-align: left; font-size: clamp(36px, 6vw, 58px); font-weight: 400; letter-spacing: -.045em; line-height: 1.06; text-wrap: balance; }
 #home .welcome .sub { max-width: 520px; margin: 17px 0 0; text-align: left; color: var(--text-2); font-size: 15px; line-height: 1.55; }
 .hm-h { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 12px; font-weight: 500; color: var(--text-2); }
@@ -109,7 +110,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 700px) {
   .welcome.hm { padding-top: 24px; }
   /* the whole landing fits above the chat box: the heading area takes the space that's left instead of a fixed height */
-  .hm-top { min-height: 0; padding: 16px 0 28px; }
+  .hm-top { padding: 0 0 32px; }
   .recents .past:nth-of-type(n+7) { display: none; }   /* phones: the three starters and your three latest conversations */
   #home .welcome h1 { font-size: 38px; }
   .cards { display: flex; margin-right: -18px; overflow-x: auto; scrollbar-width: none; }
@@ -217,7 +218,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .follow button svg { color: var(--text-3); flex: none; }
 
 /* ---------- composer ---------- */
-.dock { flex: none; padding: 10px 0 calc(16px + env(safe-area-inset-bottom)); background: var(--page); }
+.dock { flex: none; padding: 10px 0 calc(28px + env(safe-area-inset-bottom)); background: var(--page); }
 .tray { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 9px; padding: 0 18px; }
 .tray::-webkit-scrollbar { display: none; }
 .tray[hidden] { display: none; }

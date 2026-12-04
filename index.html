@@ -1346,7 +1346,13 @@ const A = {
 const INTENT_FOLLOW = { first: ['Keynotes', 'Meet people', 'What’s on Monday?'], student: ['Mentoring', 'Meet people', 'Award winners'], career: ['Panels', 'Meet people'],
   people: ['Meet-ups on AI', 'My first CHI', 'Workshops'], awards: ['Keynotes', 'Creativity and AI', 'Accessibility'] };
 const pluralType = l => /s$/.test(l) ? l : l === 'Mentoring' || l === 'Student research' ? l : l + 's';
-const firstTopicWord = it => (it.title.split(/[:\s]+/).find(w => w.length > 5 && !ASK_STOP.has(w.toLowerCase())) || 'this').replace(/[^\p{L}-]/gu, '');
+// the topic an item is most about (from the knowledge file), for "More on …"; none for items no topic really covers
+let ITEM_TOPIC = null;
+function itemTopic(it) {
+  if (!KN?.topics?.length) return null;
+  if (!ITEM_TOPIC) { ITEM_TOPIC = new Map(); for (const t of KN.topics) for (const [id, sc] of t.items) if (sc >= 20 && !(ITEM_TOPIC.get(id)?.[1] >= sc)) ITEM_TOPIC.set(id, [t, sc]); }
+  return ITEM_TOPIC.get(it.id)?.[0] || null;
+}
 // Draft a day (or a week) around topics: the best-matching session in each time slot, with no clashes,
 // planned around what's already saved.
 function buildPlan(u) {
@@ -1751,7 +1757,7 @@ function itemSheetHTML(it) {
       ${it.occ.length ? it.occ.map(o => `<button class="occ press" data-session="${o.id}"><span><span class="num">${o.start ? `${fmtDayName(o.start)} · ${fmtTime(o.start)}–${fmtTime(o.end)}` : 'Time to be confirmed'}</span><br><span class="r">${esc(roomName(o))}${o.name !== it.title ? ' · ' + esc(o.name) : ''}</span></span>${ic.chev(16)}</button>`).join('') : '<p class="hint">Not scheduled yet.</p>'}</div>
     ${authors.length ? `<div class="blk"><div class="blk-h">${it.a.length === 1 ? 'Author' : `Authors · ${it.a.length}`}</div><div class="authors">${authors.slice(0, 8).join('')}${authors.slice(8).join('')}</div></div>` : ''}
     <div class="blk"><div class="blk-h">About</div><div class="abstract" data-abstract><div class="skeleton"></div><div class="skeleton" style="width:85%"></div><div class="skeleton" style="width:60%"></div></div></div>
-    <div class="blk"><button class="btn line press" data-ask="${esc('More like ' + firstTopicWord(it))}" data-close-first>Ask for more like this ${ic.arrow(16)}</button></div>`;
+    ${(t => t ? `<div class="blk"><button class="btn line press" data-ask="${esc(t.label)}" data-close-first>More on ${esc(t.label[0].toUpperCase() + t.label.slice(1))} ${ic.arrow(16)}</button></div>` : '')(itemTopic(it))}`;
 }
 function sessionSheetHTML(s) {
   const ty = P.types[s.type], items = s.items.map(i => IT[i]).filter(Boolean);
